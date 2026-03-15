@@ -1966,6 +1966,10 @@ body.cursor-hover #cursor-dot {
         gap: 20px;
     }
 
+    .hackathon-cards {
+        grid-template-columns: 1fr;
+    }
+
     .skills-section {
         padding: 80px 24px;
     }
@@ -2000,6 +2004,11 @@ body.cursor-hover #cursor-dot {
     .section-header {
         margin-bottom: 48px;
     }
+
+    .contact-info-row {
+        gap: 12px;
+        flex-direction: column;
+    }
 }
 
 @media (max-width: 480px) {
@@ -2024,6 +2033,29 @@ body.cursor-hover #cursor-dot {
     .social-card {
         padding: 18px 20px;
         gap: 16px;
+    }
+
+    /* Reduce section padding for very small screens */
+    .story-section,
+    .timeline-section,
+    .projects-section,
+    .hackathons-section,
+    .skills-section,
+    .social-section,
+    .final-section {
+        padding: 60px 16px;
+    }
+
+    .section-title {
+        font-size: 1.8rem;
+    }
+
+    .hackathon-card {
+        padding: 24px;
+    }
+
+    .card-inner {
+        padding: 24px;
     }
 }
 
