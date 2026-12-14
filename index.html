@@ -4,102 +4,194 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Vaibhav Chavda — Developer Portfolio</title>
+    <title>Vaibhav Chavda | Developer Portfolio</title>
     <meta name="description"
-        content="Vaibhav Chavda — Computer Engineering Student, Developer & Hackathon Enthusiast. Explore my projects, skills, and journey." />
+        content="Vaibhav Chavda — Computer Engineering student and developer building Vigil, Redactra, and web apps. Explore projects, hackathon battles, and skills." />
     <meta name="author" content="Vaibhav Chavda" />
-    <meta property="og:title" content="Vaibhav Chavda — Developer Portfolio" />
-    <meta property="og:description" content="Computer Engineering Student | Developer | Hackathon Enthusiast" />
+    <meta name="theme-color" content="#0a0a12" />
+    <link rel="canonical" href="https://YOUR-SITE-URL/" />
+
+    <!-- Open Graph & Twitter -->
+    <meta property="og:title" content="Vaibhav Chavda | Developer Portfolio" />
+    <meta property="og:description"
+        content="Vaibhav Chavda — Computer Engineering student and developer building Vigil, Redactra, and web apps. Explore projects, hackathon battles, and skills." />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://YOUR-SITE-URL/" />
+    <meta property="og:image" content="https://YOUR-SITE-URL/assets/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Inline SVG Favicon -->
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a12'/%3E%3Ccircle cx='16' cy='13' r='3.5' fill='%23e62429'/%3E%3Cellipse cx='16' cy='20' rx='4.5' ry='5' fill='%23e62429'/%3E%3Cpath d='M12 14 L6 10 M12 17 L5 17 M12 20 L6 25 M20 14 L26 10 M20 17 L27 17 M20 20 L26 25' stroke='%23f1f5f9' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E" />
+
+    <!-- Pre-paint theme & simple-view init -->
+    <script>
+        (function () {
+            try {
+                var u = localStorage.getItem('universe');
+                if (u === 'miles' || u === 'classic') document.documentElement.dataset.universe = u;
+                var v = localStorage.getItem('view');
+                if (v === 'simple' || v === 'comic') {
+                    document.documentElement.dataset.view = v;
+                } else if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                    document.documentElement.dataset.view = 'simple';
+                }
+            } catch (e) {}
+        })();
+    </script>
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800;900&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap"
         rel="stylesheet" />
 
     <!-- GSAP -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/TextPlugin.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 
-    <!-- Lenis Smooth Scroll -->
-    <script src="https://unpkg.com/@studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
+    <!-- Main CSS & JS -->
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/script.js" defer></script>
 
-    <!-- Vanilla Tilt -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
-
-    <!-- tsParticles -->
-    <script src="https://cdn.jsdelivr.net/npm/tsparticles@2.12.0/tsparticles.bundle.min.js"></script>
-
-    <!-- Main CSS -->
-    <link rel="stylesheet" href="style.css" />
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Vaibhav Chavda",
+        "url": "https://YOUR-SITE-URL/",
+        "sameAs": [
+            "https://github.com/vaibhav01-coder",
+            "https://www.linkedin.com/in/vaibhavchavda01/",
+            "https://x.com/MR_VAIBHAVVV_01"
+        ]
+    }
+    </script>
 </head>
 
 <body>
+    <a href="#main-content" class="skip-link">Skip to content</a>
 
-    <!-- ============ LOADING SCREEN ============ -->
-    <div id="loading-screen">
-        <div class="loader-content">
-            <div class="loader-logo">VC</div>
+    <!-- ============ LOADING SCREEN (Comic Cover) ============ -->
+    <div id="loading-screen" role="dialog" aria-label="Loading portfolio">
+        <div class="loader-half loader-left" aria-hidden="true"></div>
+        <div class="loader-half loader-right" aria-hidden="true"></div>
+        <div class="loader-cover panel">
+            <span class="caption loader-issue">ISSUE #1</span>
+            <div class="loader-title-wrap">
+                <svg class="loader-sense" viewBox="0 0 220 90" aria-hidden="true">
+                    <line x1="14" y1="20" x2="36" y2="30" />
+                    <line x1="8" y1="45" x2="32" y2="45" />
+                    <line x1="14" y1="70" x2="36" y2="60" />
+                    <line x1="206" y1="20" x2="184" y2="30" />
+                    <line x1="212" y1="45" x2="188" y2="45" />
+                    <line x1="206" y1="70" x2="184" y2="60" />
+                </svg>
+                <div class="loader-logo">VAIBHAV CHAVDA</div>
+            </div>
             <div class="loader-bar-wrap">
                 <div class="loader-bar" id="loader-bar"></div>
             </div>
-            <p class="loader-text">Initializing Portfolio...</p>
+            <div class="loader-footer-row">
+                <div class="loader-barcode" aria-hidden="true"></div>
+                <button type="button" class="btn-comic loader-skip" id="loader-skip">Skip</button>
+            </div>
         </div>
     </div>
 
-    <!-- ============ CUSTOM CURSOR ============ -->
-    <canvas id="cursor-canvas"></canvas>
-    <div id="cursor-dot"></div>
+    <!-- ============ CUSTOM CURSOR (SVG Spider) ============ -->
+    <div id="cursor-spider" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+            <g class="cursor-tingle" stroke="var(--highlight)" stroke-width="2" stroke-linecap="round">
+                <line x1="16" y1="1" x2="16" y2="5" />
+                <line x1="16" y1="27" x2="16" y2="31" />
+                <line x1="1" y1="16" x2="5" y2="16" />
+                <line x1="27" y1="16" x2="31" y2="16" />
+                <line x1="5" y1="5" x2="8" y2="8" />
+                <line x1="24" y1="24" x2="27" y2="27" />
+            </g>
+            <g stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round">
+                <circle cx="16" cy="13" r="3" fill="var(--primary)" />
+                <ellipse cx="16" cy="19" rx="3.8" ry="4.5" fill="var(--primary)" />
+                <path d="M13 14 L7 10 M13 16 L6 16 M13 18 L7 23 M13 20 L10 26" />
+                <path d="M19 14 L25 10 M19 16 L26 16 M19 18 L25 23 M19 20 L22 26" />
+            </g>
+        </svg>
+    </div>
+    <div id="cursor-dot" aria-hidden="true"></div>
 
-    <!-- ============ SCROLL PROGRESS BAR ============ -->
-    <div id="scroll-progress-bar"></div>
+    <!-- ============ SCROLL PROGRESS (Spider on a Thread) ============ -->
+    <div id="scroll-thread" aria-hidden="true">
+        <div id="scroll-thread-fill"></div>
+        <div id="scroll-spider">
+            <svg width="20" height="20" viewBox="0 0 32 32" fill="none">
+                <circle cx="16" cy="13" r="3.2" fill="var(--primary)" stroke="var(--ink)" stroke-width="2" />
+                <ellipse cx="16" cy="19" rx="4" ry="4.6" fill="var(--primary)" stroke="var(--ink)" stroke-width="2" />
+                <path d="M13 14 L7 10 M13 16 L6 16 M13 18 L7 23 M19 14 L25 10 M19 16 L26 16 M19 18 L25 23"
+                    stroke="var(--text)" stroke-width="2" stroke-linecap="round" />
+            </svg>
+        </div>
+    </div>
+    <div id="scroll-progress-bar" aria-hidden="true"></div>
+
+    <!-- ============ WEB-SHOOTER OVERLAY ============ -->
+    <svg id="web-shooter-svg" aria-hidden="true"></svg>
 
     <!-- ============ NAVIGATION ============ -->
     <nav id="navbar">
         <div class="nav-container">
             <a href="#hero" class="nav-logo" id="nav-logo">
-                <span class="logo-bracket">&lt;</span>VC<span class="logo-bracket">/&gt;</span>
+                <svg class="nav-web-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                    <line x1="12" y1="2" x2="12" y2="22" />
+                    <line x1="2" y1="12" x2="22" y2="12" />
+                    <line x1="4.93" y1="4.93" x2="19.07" y2="19.07" />
+                    <line x1="19.07" y1="4.93" x2="4.93" y2="19.07" />
+                    <circle cx="12" cy="12" r="5" stroke-dasharray="2.5 2" />
+                    <circle cx="12" cy="12" r="9.5" stroke-dasharray="3 2.5" />
+                </svg>
+                <span><span class="logo-bracket">&lt;</span>VC<span class="logo-bracket">/&gt;</span></span>
             </a>
             <ul class="nav-links" id="nav-links">
-                <li><a href="#story" class="nav-link" data-text="Story">Story</a></li>
-                <li><a href="#timeline" class="nav-link" data-text="Journey">Journey</a></li>
-                <li><a href="#projects" class="nav-link" data-text="Projects">Projects</a></li>
-                <li><a href="#hackathons" class="nav-link" data-text="Hackathons">Hackathons</a></li>
-                <li><a href="#skills" class="nav-link" data-text="Skills">Skills</a></li>
-                <li><a href="#contact-final" class="nav-link" data-text="Contact">Contact</a></li>
+                <li><a href="#story" class="nav-link" data-text="Origin">Origin</a></li>
+                <li><a href="#timeline" class="nav-link" data-text="Chapters">Chapters</a></li>
+                <li><a href="#projects" class="nav-link" data-text="Missions">Missions</a></li>
+                <li><a href="#hackathons" class="nav-link" data-text="Battles">Battles</a></li>
+                <li><a href="#skills" class="nav-link" data-text="Powers">Powers</a></li>
+                <li><a href="#contact-final" class="nav-link" data-text="Signal">Signal</a></li>
+                <li class="nav-mobile-only">
+                    <button class="simple-view-btn" id="view-toggle-mobile" type="button" aria-pressed="false">SIMPLE
+                        VIEW</button>
+                </li>
             </ul>
-            <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
-                <span></span><span></span><span></span>
-            </button>
+            <div class="nav-actions">
+                <button class="simple-view-btn" id="view-toggle" type="button" aria-pressed="false">SIMPLE VIEW</button>
+                <button class="universe-btn" id="universe-toggle" type="button" aria-label="Switch universe">616</button>
+                <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation"
+                    aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
         </div>
     </nav>
 
+    <main id="main-content">
     <!-- ============ HERO SECTION ============ -->
     <section id="hero">
-        <!-- Particle Canvas -->
-        <div id="particles-canvas"></div>
-
-        <!-- Animated Gradient Mesh -->
-        <div class="gradient-mesh">
-            <div class="mesh-orb orb-1"></div>
-            <div class="mesh-orb orb-2"></div>
-            <div class="mesh-orb orb-3"></div>
-            <div class="mesh-orb orb-4"></div>
-        </div>
+        <canvas id="web-canvas" aria-hidden="true"></canvas>
 
         <!-- Hero Content -->
         <div class="hero-content">
-            <div class="hero-tag">
+            <div class="hero-tag caption">
                 <span class="tag-dot"></span>
                 <span>Available for opportunities</span>
             </div>
 
             <h1 class="hero-title">
                 <span class="hero-line" id="hero-line-1">Hi, I'm</span>
-                <span class="hero-name" id="hero-name">Vaibhav Chavda</span>
+                <span class="hero-name" id="hero-name" data-text="Vaibhav Chavda">Vaibhav Chavda</span>
                 <span class="hero-line typing-line" id="hero-subtitle">
                     <span id="typed-text"></span><span class="cursor-blink">|</span>
                 </span>
@@ -110,33 +202,30 @@
             </p>
 
             <div class="hero-buttons">
-                <button class="btn-primary magnetic-btn" id="btn-projects"
+                <button class="btn-comic" id="btn-projects" type="button"
                     onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">
-                    <span class="btn-glow"></span>
-                    <span class="btn-text">View Projects</span>
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <span class="btn-text">VIEW MISSIONS</span>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                         <path d="M5 12h14M12 5l7 7-7 7" />
                     </svg>
                 </button>
-                <button class="btn-secondary magnetic-btn" id="btn-contact"
+                <button class="btn-comic btn-comic-alt" id="btn-contact" type="button"
                     onclick="document.getElementById('contact-final').scrollIntoView({behavior:'smooth'})">
-                    <span class="btn-text">Contact Me</span>
+                    <span class="btn-text">SEND A SIGNAL</span>
                 </button>
             </div>
 
             <!-- Stats Row -->
             <div class="hero-stats" id="hero-stats">
-                <div class="stat-item">
+                <div class="stat-item panel">
                     <span class="stat-num" data-target="3">0</span>
                     <span class="stat-label">Projects</span>
                 </div>
-                <div class="stat-divider"></div>
-                <div class="stat-item">
+                <div class="stat-item panel">
                     <span class="stat-num" data-target="2">0</span>
                     <span class="stat-label">Years Coding</span>
                 </div>
-                <div class="stat-divider"></div>
-                <div class="stat-item">
+                <div class="stat-item panel">
                     <span class="stat-num" data-target="6">0</span>
                     <span class="stat-label">Technologies</span>
                 </div>
@@ -153,294 +242,255 @@
     </section>
 
     <!-- ============ STORYTELLING SECTIONS ============ -->
-    <section id="story" class="story-section">
-        <div class="story-block" id="story-1">
-            <div class="story-number">01</div>
-            <div class="story-content">
-                <div class="story-icon">💡</div>
-                <h2 class="story-heading">My journey started with <span class="text-gradient">curiosity</span> about
-                    technology.</h2>
-                <div class="story-line"></div>
+    <section id="story" class="story-section container">
+        <div class="section-header">
+            <p class="caption">ISSUE #1 - ORIGIN</p>
+            <h2 class="section-title">Origin Story</h2>
+        </div>
+
+        <div class="story-comic-grid">
+            <svg class="story-burst" viewBox="0 0 200 200" aria-hidden="true">
+                <polygon fill="currentColor"
+                    points="100,4 121,62 182,36 146,88 196,118 136,128 158,186 104,148 64,194 72,134 12,140 56,96 14,52 74,66" />
+            </svg>
+
+            <article class="panel story-panel story-panel-wide" id="story-1">
+                <span class="caption panel-label">PANEL 1</span>
+                <h3 class="story-heading">My journey started with <span class="story-highlight">curiosity</span> about
+                    technology.</h3>
                 <p class="story-body">The first time I touched a computer, I was mesmerized. That curiosity grew into a
                     passion — an unstoppable drive to understand how things work and to build something of my own.</p>
-            </div>
-            <div class="story-visual">
-                <div class="story-orb"></div>
-            </div>
-        </div>
+            </article>
 
-        <div class="story-block story-reverse" id="story-2">
-            <div class="story-number">02</div>
-            <div class="story-content">
-                <div class="story-icon">⌨️</div>
-                <h2 class="story-heading">I began <span class="text-gradient">learning programming</span> and
-                    experimenting with building projects.</h2>
-                <div class="story-line"></div>
+            <article class="panel story-panel story-panel-tall" id="story-2">
+                <span class="caption panel-label">PANEL 2</span>
+                <h3 class="story-heading">I began <span class="story-highlight">learning programming</span> and
+                    experimenting with building projects.</h3>
                 <p class="story-body">Line by line, project by project — I learned to transform abstract ideas into
                     real, working software. Every bug fixed was a lesson, every project completed a milestone.</p>
-            </div>
-            <div class="story-visual">
-                <div class="story-orb orb-purple"></div>
-            </div>
-        </div>
+            </article>
 
-        <div class="story-block" id="story-3">
-            <div class="story-number">03</div>
-            <div class="story-content">
-                <div class="story-icon">🚀</div>
-                <h2 class="story-heading">I enjoy <span class="text-gradient">building software</span> and exploring
-                    hackathons.</h2>
-                <div class="story-line"></div>
+            <article class="panel story-panel story-panel-small" id="story-3">
+                <span class="caption panel-label">PANEL 3</span>
+                <h3 class="story-heading">I enjoy <span class="story-highlight">building software</span> and exploring
+                    hackathons.</h3>
                 <p class="story-body">Hackathons are where I thrive — 24-hour sprints of innovation, collaboration, and
                     relentless building. It's where ideas become prototypes and developers become problem-solvers.</p>
-            </div>
-            <div class="story-visual">
-                <div class="story-orb orb-cyan"></div>
-            </div>
+            </article>
         </div>
     </section>
 
     <!-- ============ TIMELINE SECTION ============ -->
-    <section id="timeline" class="timeline-section">
+    <section id="timeline" class="timeline-section container">
         <div class="section-header">
-            <p class="section-tag">My Journey</p>
-            <h2 class="section-title">The <span class="text-gradient">Road Traveled</span></h2>
+            <p class="caption">THE STORY SO FAR</p>
+            <h2 class="section-title">Chapters</h2>
             <p class="section-subtitle">A timeline of growth, learning, and building.</p>
         </div>
 
         <div class="timeline-container">
-            <div class="timeline-line" id="timeline-line">
-                <div class="timeline-line-fill" id="timeline-line-fill"></div>
+            <div class="timeline-thread" aria-hidden="true">
+                <div class="timeline-thread-fill" id="timeline-line-fill"></div>
             </div>
 
-            <div class="timeline-item tl-left" id="tl-1">
-                <div class="timeline-node" id="node-1">
-                    <span class="node-year">2022</span>
-                </div>
-                <div class="timeline-card">
-                    <div class="tl-card-glow"></div>
-                    <div class="tl-card-icon">🌱</div>
+            <div class="timeline-strip">
+                <article class="panel timeline-card" id="tl-1">
+                    <div class="chapter-top">
+                        <span class="chapter-label">CHAPTER 01</span>
+                    </div>
+                    <div class="chapter-meta">
+                        <span class="node-year">2022</span>
+                        <span class="tl-card-tag">Beginning</span>
+                    </div>
                     <h3 class="tl-card-title">Started Learning Programming</h3>
                     <p class="tl-card-desc">Discovered the world of code and took my first steps into programming.
                         Started with fundamentals, building a strong base.</p>
-                    <div class="tl-card-tag">Beginning</div>
-                </div>
-            </div>
+                </article>
 
-            <div class="timeline-item tl-right" id="tl-2">
-                <div class="timeline-node" id="node-2">
-                    <span class="node-year">2023</span>
-                </div>
-                <div class="timeline-card">
-                    <div class="tl-card-glow"></div>
-                    <div class="tl-card-icon">🛠️</div>
+                <article class="panel timeline-card" id="tl-2">
+                    <div class="chapter-top">
+                        <span class="chapter-label">CHAPTER 02</span>
+                    </div>
+                    <div class="chapter-meta">
+                        <span class="node-year">2023</span>
+                        <span class="tl-card-tag">Building</span>
+                    </div>
                     <h3 class="tl-card-title">Built My First Projects</h3>
                     <p class="tl-card-desc">Transformed knowledge into reality. Built real applications — from weather
                         apps to utility tools that solve actual problems.</p>
-                    <div class="tl-card-tag">Building</div>
-                </div>
-            </div>
+                </article>
 
-            <div class="timeline-item tl-left" id="tl-3">
-                <div class="timeline-node" id="node-3">
-                    <span class="node-year">2024</span>
-                </div>
-                <div class="timeline-card">
-                    <div class="tl-card-glow"></div>
-                    <div class="tl-card-icon">⚡</div>
-                    <h3 class="tl-card-title">Exploring Development & Hackathons</h3>
+                <article class="panel timeline-card chapter-active" id="tl-3">
+                    <div class="chapter-top">
+                        <span class="chapter-label">CHAPTER 03</span>
+                        <span class="caption chapter-now">NOW</span>
+                    </div>
+                    <div class="chapter-meta">
+                        <span class="node-year">2024</span>
+                        <span class="tl-card-tag">Exploring</span>
+                    </div>
+                    <h3 class="tl-card-title">Exploring Development &amp; Hackathons</h3>
                     <p class="tl-card-desc">Dove deep into software development, computer engineering, and the exciting
                         world of hackathons. Built Vigil and Redactra.</p>
-                    <div class="tl-card-tag">Exploring</div>
-                </div>
-            </div>
+                </article>
 
-            <div class="timeline-item tl-right" id="tl-4">
-                <div class="timeline-node node-future" id="node-4">
-                    <span class="node-year">Future</span>
-                </div>
-                <div class="timeline-card card-future">
-                    <div class="tl-card-glow"></div>
-                    <div class="tl-card-icon">🌌</div>
+                <article class="panel timeline-card card-future" id="tl-4">
+                    <div class="chapter-top">
+                        <span class="chapter-label">CHAPTER 04</span>
+                    </div>
+                    <div class="chapter-meta">
+                        <span class="node-year">Future</span>
+                        <span class="tl-card-tag">Upcoming</span>
+                    </div>
                     <h3 class="tl-card-title">Building Innovative Technology Solutions</h3>
                     <p class="tl-card-desc">The journey continues. Building technology that matters, contributing to
                         open source, and creating solutions that impact lives.</p>
-                    <div class="tl-card-tag">Upcoming</div>
-                </div>
+                </article>
             </div>
         </div>
     </section>
 
     <!-- ============ PROJECTS SECTION ============ -->
-    <section id="projects" class="projects-section">
+    <section id="projects" class="projects-section container">
         <div class="section-header">
-            <p class="section-tag">Portfolio</p>
-            <h2 class="section-title">Featured <span class="text-gradient">Projects</span></h2>
+            <p class="caption">CHOOSE YOUR MISSION</p>
+            <h2 class="section-title">Missions</h2>
             <p class="section-subtitle">Each project is a story of a problem solved, a challenge overcome.</p>
         </div>
 
         <div class="projects-grid" id="projects-grid">
 
             <!-- Project 1: Vigil -->
-            <div class="project-card" data-tilt data-tilt-max="12" data-tilt-speed="400" data-tilt-glare
-                data-tilt-max-glare="0.2" data-github="https://github.com/vaibhav01-coder/Vigil"
+            <article class="panel project-card" data-github="https://github.com/vaibhav01-coder/Vigil"
                 data-live="https://vigil-sooty-nine.vercel.app" data-tech="Python · Digital Forensics · NTFS">
-                <div class="card-glow-border"></div>
-                <div class="card-inner">
-                    <div class="card-header">
-                        <div class="card-icon-wrap">
-                            <span class="card-icon">🔍</span>
-                        </div>
-                        <div class="card-lang">Python</div>
-                    </div>
-                    <h3 class="card-title">Vigil</h3>
-                    <p class="card-desc">Live Tampering Detection via NTFS Journal Inconsistency. A digital forensics
-                        tool that detects anti-forensic activity by analyzing mismatches between NTFS $LogFile and
-                        $UsnJrnl records.</p>
-                    <div class="card-tech-stack">
-                        <span class="tech-chip">Python</span>
-                        <span class="tech-chip">Forensics</span>
-                        <span class="tech-chip">NTFS</span>
-                    </div>
-                    <div class="card-actions">
-                        <a href="https://github.com/vaibhav01-coder/Vigil" target="_blank"
-                            class="card-btn card-btn-github">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                                <path
-                                    d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
-                            </svg>
-                            GitHub
-                        </a>
-                        <a href="https://vigil-sooty-nine.vercel.app" target="_blank" class="card-btn card-btn-live">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="2">
-                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                                <polyline points="15 3 21 3 21 9" />
-                                <line x1="10" y1="14" x2="21" y2="3" />
-                            </svg>
-                            Live Demo
-                        </a>
-                    </div>
+                <div class="card-burst" aria-hidden="true">
+                    <svg viewBox="0 0 120 120">
+                        <polygon fill="var(--highlight)" stroke="var(--ink)" stroke-width="4"
+                            points="60,4 74,34 108,20 90,50 118,68 86,78 96,110 64,90 42,116 44,82 10,84 34,58 12,30 46,38" />
+                    </svg>
+                    <span class="burst-word">POW!</span>
                 </div>
-            </div>
+                <div class="card-top">
+                    <span class="mission-num">MISSION #01</span>
+                    <span class="caption mission-status">LIVE</span>
+                </div>
+                <h3 class="card-title">Vigil</h3>
+                <p class="card-desc">Live Tampering Detection via NTFS Journal Inconsistency. A digital forensics
+                    tool that detects anti-forensic activity by analyzing mismatches between NTFS $LogFile and
+                    $UsnJrnl records.</p>
+                <div class="card-tech-stack">
+                    <span class="tech-sticker">Python</span>
+                    <span class="tech-sticker">Forensics</span>
+                    <span class="tech-sticker">NTFS</span>
+                </div>
+                <div class="card-actions">
+                    <a href="https://vigil-sooty-nine.vercel.app" target="_blank" rel="noopener noreferrer"
+                        class="btn-comic">
+                        LIVE
+                    </a>
+                    <a href="https://github.com/vaibhav01-coder/Vigil" target="_blank" rel="noopener noreferrer"
+                        class="btn-comic btn-comic-alt">
+                        GITHUB
+                    </a>
+                </div>
+            </article>
 
             <!-- Project 2: Redactra -->
-            <div class="project-card" data-tilt data-tilt-max="12" data-tilt-speed="400" data-tilt-glare
-                data-tilt-max-glare="0.2"
+            <article class="panel project-card"
                 data-github="https://github.com/vaibhav01-coder/redactra-pii-sanitization-platform"
                 data-tech="Python · AI · Security">
-                <div class="card-glow-border"></div>
-                <div class="card-inner">
-                    <div class="card-header">
-                        <div class="card-icon-wrap">
-                            <span class="card-icon">🛡️</span>
-                        </div>
-                        <div class="card-lang">Python</div>
-                    </div>
-                    <h3 class="card-title">Redactra</h3>
-                    <p class="card-desc">Automated PII detection and document sanitization platform with malware
-                        scanning, risk scoring, and format-preserving redaction. Built for privacy-first data handling.
-                    </p>
-                    <div class="card-tech-stack">
-                        <span class="tech-chip">Python</span>
-                        <span class="tech-chip">AI/ML</span>
-                        <span class="tech-chip">Security</span>
-                    </div>
-                    <div class="card-actions">
-                        <a href="https://github.com/vaibhav01-coder/redactra-pii-sanitization-platform" target="_blank"
-                            class="card-btn card-btn-github">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                                <path
-                                    d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
-                            </svg>
-                            GitHub
-                        </a>
-                        <span class="card-btn card-btn-live disabled">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="2">
-                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                                <polyline points="15 3 21 3 21 9" />
-                                <line x1="10" y1="14" x2="21" y2="3" />
-                            </svg>
-                            In Progress
-                        </span>
-                    </div>
+                <div class="card-burst" aria-hidden="true">
+                    <svg viewBox="0 0 120 120">
+                        <polygon fill="var(--highlight)" stroke="var(--ink)" stroke-width="4"
+                            points="60,4 74,34 108,20 90,50 118,68 86,78 96,110 64,90 42,116 44,82 10,84 34,58 12,30 46,38" />
+                    </svg>
+                    <span class="burst-word">BAM!</span>
                 </div>
-            </div>
+                <div class="card-top">
+                    <span class="mission-num">MISSION #02</span>
+                    <span class="caption mission-status">ON GITHUB</span>
+                </div>
+                <h3 class="card-title">Redactra</h3>
+                <p class="card-desc">Automated PII detection and document sanitization platform with malware
+                    scanning, risk scoring, and format-preserving redaction. Built for privacy-first data handling.
+                </p>
+                <div class="card-tech-stack">
+                    <span class="tech-sticker">Python</span>
+                    <span class="tech-sticker">AI/ML</span>
+                    <span class="tech-sticker">Security</span>
+                </div>
+                <div class="card-actions">
+                    <a href="https://github.com/vaibhav01-coder/redactra-pii-sanitization-platform" target="_blank"
+                        rel="noopener noreferrer" class="btn-comic btn-comic-alt">
+                        GITHUB
+                    </a>
+                </div>
+            </article>
 
             <!-- Project 3: Weather App -->
-            <div class="project-card" data-tilt data-tilt-max="12" data-tilt-speed="400" data-tilt-glare
-                data-tilt-max-glare="0.2" data-github="https://github.com/vaibhav01-coder/Weather-App"
+            <article class="panel project-card" data-github="https://github.com/vaibhav01-coder/Weather-App"
                 data-tech="HTML · CSS · JavaScript · API">
-                <div class="card-glow-border"></div>
-                <div class="card-inner">
-                    <div class="card-header">
-                        <div class="card-icon-wrap">
-                            <span class="card-icon">🌤️</span>
-                        </div>
-                        <div class="card-lang">CSS</div>
-                    </div>
-                    <h3 class="card-title">Weather App</h3>
-                    <p class="card-desc">A simple and clean weather application that shows real-time weather data using
-                        the OpenWeather API. Users can search for any city to get temperature, humidity, and weather
-                        conditions.</p>
-                    <div class="card-tech-stack">
-                        <span class="tech-chip">HTML</span>
-                        <span class="tech-chip">CSS</span>
-                        <span class="tech-chip">JavaScript</span>
-                        <span class="tech-chip">API</span>
-                    </div>
-                    <div class="card-actions">
-                        <a href="https://github.com/vaibhav01-coder/Weather-App" target="_blank"
-                            class="card-btn card-btn-github">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                                <path
-                                    d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
-                            </svg>
-                            GitHub
-                        </a>
-                        <span class="card-btn card-btn-live disabled">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="2">
-                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                                <polyline points="15 3 21 3 21 9" />
-                                <line x1="10" y1="14" x2="21" y2="3" />
-                            </svg>
-                            In Progress
-                        </span>
-                    </div>
+                <div class="card-burst" aria-hidden="true">
+                    <svg viewBox="0 0 120 120">
+                        <polygon fill="var(--highlight)" stroke="var(--ink)" stroke-width="4"
+                            points="60,4 74,34 108,20 90,50 118,68 86,78 96,110 64,90 42,116 44,82 10,84 34,58 12,30 46,38" />
+                    </svg>
+                    <span class="burst-word">ZAP!</span>
                 </div>
-            </div>
+                <div class="card-top">
+                    <span class="mission-num">MISSION #03</span>
+                    <span class="caption mission-status">ON GITHUB</span>
+                </div>
+                <h3 class="card-title">Weather App</h3>
+                <p class="card-desc">A simple and clean weather application that shows real-time weather data using
+                    the OpenWeather API. Users can search for any city to get temperature, humidity, and weather
+                    conditions.</p>
+                <div class="card-tech-stack">
+                    <span class="tech-sticker">HTML</span>
+                    <span class="tech-sticker">CSS</span>
+                    <span class="tech-sticker">JavaScript</span>
+                    <span class="tech-sticker">API</span>
+                </div>
+                <div class="card-actions">
+                    <a href="https://github.com/vaibhav01-coder/Weather-App" target="_blank" rel="noopener noreferrer"
+                        class="btn-comic btn-comic-alt">
+                        GITHUB
+                    </a>
+                </div>
+            </article>
 
         </div>
 
         <div class="projects-cta">
-            <a href="https://github.com/vaibhav01-coder" target="_blank" class="btn-outline magnetic-btn">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                    <path
-                        d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
-                </svg>
+            <a href="https://github.com/vaibhav01-coder" target="_blank" rel="noopener noreferrer"
+                class="btn-comic btn-comic-alt">
                 View All on GitHub
             </a>
         </div>
     </section>
 
     <!-- ============ HACKATHONS SECTION ============ -->
-    <section id="hackathons" class="hackathons-section">
+    <section id="hackathons" class="hackathons-section container">
         <div class="section-header">
-            <p class="section-tag">Battleground</p>
-            <h2 class="section-title">Hackathon <span class="text-gradient">Battles</span></h2>
+            <p class="caption">BATTLE LOG</p>
+            <h2 class="section-title">Battles</h2>
             <p class="section-subtitle">Where ideas collide with deadlines and real products emerge.</p>
         </div>
 
         <div class="hackathon-cards">
 
             <!-- Hackathon 1: Vigil -->
-            <div class="hackathon-card" id="hk-1">
-                <div class="hackathon-top-bar"></div>
+            <article class="panel hackathon-card" id="hk-1">
+                <div class="card-burst hk-burst" aria-hidden="true">
+                    <svg viewBox="0 0 120 120">
+                        <polygon fill="var(--highlight)" stroke="var(--ink)" stroke-width="4"
+                            points="60,4 74,34 108,20 90,50 118,68 86,78 96,110 64,90 42,116 44,82 10,84 34,58 12,30 46,38" />
+                    </svg>
+                    <span class="burst-word">24H</span>
+                </div>
                 <div class="hackathon-meta">
-                    <span class="hackathon-icon">⚔️</span>
-                    <span class="hackathon-badge badge-purple">Hackathon #1</span>
+                    <span class="mission-num">BATTLE #01</span>
+                    <span class="caption mission-status">2024</span>
                 </div>
                 <h3 class="hackathon-name">Vigil — NTFS Forensics Tool</h3>
                 <p class="hackathon-subtitle">Digital Forensics Hackathon · 2024</p>
@@ -464,19 +514,25 @@
                     </div>
                 </div>
                 <div class="hackathon-tech">
-                    <span class="tech-chip">Python</span>
-                    <span class="tech-chip">NTFS Analysis</span>
-                    <span class="tech-chip">Digital Forensics</span>
-                    <span class="tech-chip">Vercel</span>
+                    <span class="tech-sticker">Python</span>
+                    <span class="tech-sticker">NTFS Analysis</span>
+                    <span class="tech-sticker">Digital Forensics</span>
+                    <span class="tech-sticker">Vercel</span>
                 </div>
-            </div>
+            </article>
 
             <!-- Hackathon 2: Redactra -->
-            <div class="hackathon-card" id="hk-2">
-                <div class="hackathon-top-bar bar-cyan"></div>
+            <article class="panel hackathon-card" id="hk-2">
+                <div class="card-burst hk-burst" aria-hidden="true">
+                    <svg viewBox="0 0 120 120">
+                        <polygon fill="var(--highlight)" stroke="var(--ink)" stroke-width="4"
+                            points="60,4 74,34 108,20 90,50 118,68 86,78 96,110 64,90 42,116 44,82 10,84 34,58 12,30 46,38" />
+                    </svg>
+                    <span class="burst-word">24H</span>
+                </div>
                 <div class="hackathon-meta">
-                    <span class="hackathon-icon">🛡️</span>
-                    <span class="hackathon-badge badge-cyan">Hackathon #2</span>
+                    <span class="mission-num">BATTLE #02</span>
+                    <span class="caption mission-status">2024</span>
                 </div>
                 <h3 class="hackathon-name">Redactra — PII Sanitization Platform</h3>
                 <p class="hackathon-subtitle">Privacy &amp; Security Hackathon · 2024</p>
@@ -500,110 +556,98 @@
                     </div>
                 </div>
                 <div class="hackathon-tech">
-                    <span class="tech-chip">Python</span>
-                    <span class="tech-chip">AI/ML</span>
-                    <span class="tech-chip">Security</span>
-                    <span class="tech-chip">Document Processing</span>
+                    <span class="tech-sticker">Python</span>
+                    <span class="tech-sticker">AI/ML</span>
+                    <span class="tech-sticker">Security</span>
+                    <span class="tech-sticker">Document Processing</span>
                 </div>
-            </div>
+            </article>
 
         </div>
     </section>
 
     <!-- ============ SKILLS SECTION ============ -->
-    <section id="skills" class="skills-section">
+    <section id="skills" class="skills-section container">
         <div class="section-header">
-            <p class="section-tag">Expertise</p>
-            <h2 class="section-title">My <span class="text-gradient">Skills</span></h2>
+            <p class="caption">POWER LEVELS</p>
+            <h2 class="section-title">Powers</h2>
             <p class="section-subtitle">Technologies I work with, constantly expanding the stack.</p>
         </div>
 
-        <div class="skills-orbit-container">
-            <div class="skills-center-orb">
-                <span>Skills</span>
-            </div>
-            <div class="skills-badges-wrap" id="skills-badges">
-                <div class="skill-badge" style="--delay: 0s; --float-y: -12px;">
-                    <span class="skill-icon">🐍</span>
-                    <span class="skill-name">Python</span>
-                </div>
-                <div class="skill-badge" style="--delay: 0.3s; --float-y: -8px;">
-                    <span class="skill-icon">⚡</span>
-                    <span class="skill-name">JavaScript</span>
-                </div>
-                <div class="skill-badge" style="--delay: 0.6s; --float-y: -15px;">
-                    <span class="skill-icon">🌐</span>
-                    <span class="skill-name">HTML</span>
-                </div>
-                <div class="skill-badge" style="--delay: 0.9s; --float-y: -10px;">
-                    <span class="skill-icon">🎨</span>
-                    <span class="skill-name">CSS</span>
-                </div>
-                <div class="skill-badge" style="--delay: 1.2s; --float-y: -14px;">
-                    <span class="skill-icon">🔀</span>
-                    <span class="skill-name">Git</span>
-                </div>
-                <div class="skill-badge" style="--delay: 1.5s; --float-y: -9px;">
-                    <span class="skill-icon">🐙</span>
-                    <span class="skill-name">GitHub</span>
+        <div class="skills-groups" id="skills-badges">
+            <div class="skill-group">
+                <h3 class="caption skill-group-title">Core Powers</h3>
+                <div class="skill-group-rail">
+                    <div class="skill-hang" style="--thread-len: 28px;">
+                        <div class="skill-badge">
+                            <span class="skill-icon">🐍</span>
+                            <span class="skill-name">Python</span>
+                        </div>
+                    </div>
+                    <div class="skill-hang" style="--thread-len: 44px;">
+                        <div class="skill-badge">
+                            <span class="skill-icon">⚡</span>
+                            <span class="skill-name">JavaScript</span>
+                        </div>
+                    </div>
                 </div>
             </div>
-        </div>
 
-        <!-- Skill Bars -->
-        <div class="skill-bars-container" id="skill-bars">
-            <div class="skill-bar-item">
-                <div class="skill-bar-header">
-                    <span class="skill-bar-name">Python</span>
-                    <span class="skill-bar-pct">80%</span>
-                </div>
-                <div class="skill-bar-track">
-                    <div class="skill-bar-fill" data-width="80" style="--bar-color: #6C63FF;"></div>
-                </div>
-            </div>
-            <div class="skill-bar-item">
-                <div class="skill-bar-header">
-                    <span class="skill-bar-name">JavaScript</span>
-                    <span class="skill-bar-pct">75%</span>
-                </div>
-                <div class="skill-bar-track">
-                    <div class="skill-bar-fill" data-width="75" style="--bar-color: #00F5FF;"></div>
+            <div class="skill-group">
+                <h3 class="caption skill-group-title">Web Powers</h3>
+                <div class="skill-group-rail">
+                    <div class="skill-hang" style="--thread-len: 34px;">
+                        <div class="skill-badge">
+                            <span class="skill-icon">🌐</span>
+                            <span class="skill-name">HTML</span>
+                        </div>
+                    </div>
+                    <div class="skill-hang" style="--thread-len: 24px;">
+                        <div class="skill-badge">
+                            <span class="skill-icon">🎨</span>
+                            <span class="skill-name">CSS</span>
+                        </div>
+                    </div>
                 </div>
             </div>
-            <div class="skill-bar-item">
-                <div class="skill-bar-header">
-                    <span class="skill-bar-name">HTML / CSS</span>
-                    <span class="skill-bar-pct">85%</span>
-                </div>
-                <div class="skill-bar-track">
-                    <div class="skill-bar-fill" data-width="85" style="--bar-color: #9D4EDD;"></div>
-                </div>
-            </div>
-            <div class="skill-bar-item">
-                <div class="skill-bar-header">
-                    <span class="skill-bar-name">Git / GitHub</span>
-                    <span class="skill-bar-pct">78%</span>
-                </div>
-                <div class="skill-bar-track">
-                    <div class="skill-bar-fill" data-width="78" style="--bar-color: #3A86FF;"></div>
+
+            <div class="skill-group">
+                <h3 class="caption skill-group-title">Gadgets</h3>
+                <div class="skill-group-rail">
+                    <div class="skill-hang" style="--thread-len: 40px;">
+                        <div class="skill-badge">
+                            <span class="skill-icon">🔀</span>
+                            <span class="skill-name">Git</span>
+                        </div>
+                    </div>
+                    <div class="skill-hang" style="--thread-len: 26px;">
+                        <div class="skill-badge">
+                            <span class="skill-icon">🐙</span>
+                            <span class="skill-name">GitHub</span>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- ============ SOCIAL / CONNECT SECTION ============ -->
-    <section id="social" class="social-section">
+    <section id="social" class="social-section container">
+        <svg class="social-web-overlay" id="social-web-svg" aria-hidden="true">
+            <line id="social-web-line" x1="0" y1="0" x2="0" y2="0" />
+        </svg>
+
         <div class="section-header">
-            <p class="section-tag">Connect</p>
-            <h2 class="section-title">Find Me <span class="text-gradient">Online</span></h2>
+            <p class="caption">CALL FOR BACKUP</p>
+            <h2 class="section-title">Allies</h2>
         </div>
 
         <div class="social-cards">
             <!-- LinkedIn -->
-            <a href="https://www.linkedin.com/in/vaibhavchavda01/" target="_blank" class="social-card" id="sc-linkedin">
-                <div class="social-card-glow glow-linkedin"></div>
+            <a href="https://www.linkedin.com/in/vaibhavchavda01/" target="_blank" rel="noopener noreferrer"
+                class="panel social-card" id="sc-linkedin">
                 <div class="social-card-icon">
-                    <svg viewBox="0 0 24 24" fill="currentColor">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                         <path
                             d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
                     </svg>
@@ -612,14 +656,14 @@
                     <h3 class="social-name">LinkedIn</h3>
                     <p class="social-handle">@vaibhavchavda01</p>
                 </div>
-                <div class="social-arrow">→</div>
+                <span class="social-arrow" aria-hidden="true">→</span>
             </a>
 
             <!-- GitHub -->
-            <a href="https://github.com/vaibhav01-coder" target="_blank" class="social-card" id="sc-github">
-                <div class="social-card-glow glow-github"></div>
+            <a href="https://github.com/vaibhav01-coder" target="_blank" rel="noopener noreferrer"
+                class="panel social-card" id="sc-github">
                 <div class="social-card-icon">
-                    <svg viewBox="0 0 24 24" fill="currentColor">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                         <path
                             d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
                     </svg>
@@ -628,14 +672,14 @@
                     <h3 class="social-name">GitHub</h3>
                     <p class="social-handle">@vaibhav01-coder</p>
                 </div>
-                <div class="social-arrow">→</div>
+                <span class="social-arrow" aria-hidden="true">→</span>
             </a>
 
             <!-- X / Twitter -->
-            <a href="https://x.com/MR_VAIBHAVVV_01" target="_blank" class="social-card" id="sc-twitter">
-                <div class="social-card-glow glow-twitter"></div>
+            <a href="https://x.com/MR_VAIBHAVVV_01" target="_blank" rel="noopener noreferrer"
+                class="panel social-card" id="sc-twitter">
                 <div class="social-card-icon">
-                    <svg viewBox="0 0 24 24" fill="currentColor">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                         <path
                             d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
                     </svg>
@@ -644,34 +688,29 @@
                     <h3 class="social-name">X (Twitter)</h3>
                     <p class="social-handle">@MR_VAIBHAVVV_01</p>
                 </div>
-                <div class="social-arrow">→</div>
+                <span class="social-arrow" aria-hidden="true">→</span>
             </a>
         </div>
     </section>
 
     <!-- ============ FINAL / CLOSING SECTION ============ -->
-    <section id="contact-final" class="final-section">
-        <div class="final-bg-mesh">
-            <div class="final-orb final-orb-1"></div>
-            <div class="final-orb final-orb-2"></div>
-            <div class="final-orb final-orb-3"></div>
+    <section id="contact-final" class="final-section container">
+        <div class="thwip-overlay" id="thwip-overlay" aria-hidden="true">
+            <div class="thwip-flash" id="thwip-flash"></div>
+            <span class="thwip-word" id="thwip-word">THWIP!</span>
         </div>
+
         <div class="final-content">
+            <p class="caption" id="final-caption">INCOMING TRANSMISSION</p>
             <p class="final-eyebrow" id="final-eyebrow">— Thank You for Scrolling —</p>
-            <h2 class="final-headline" id="final-headline">This is just the beginning.</h2>
+            <h2 class="section-title final-headline" id="final-headline">This is just the beginning.</h2>
             <p class="final-sub" id="final-sub">Let's build something amazing together.</p>
 
             <!-- Contact Info Pills -->
             <div class="contact-info-row" id="contact-info-row">
-                <a href="tel:+919316288674" class="contact-item">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path
-                            d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.9 13.5a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.79 3h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 10.1a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
-                    </svg>
-                    +91 9316288674
-                </a>
                 <a href="mailto:mr.chavada.vaibhav@gmail.com" class="contact-item">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        aria-hidden="true">
                         <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
                         <polyline points="22,6 12,13 2,6" />
                     </svg>
@@ -679,27 +718,49 @@
                 </a>
             </div>
 
-            <div class="final-buttons">
-                <a href="mailto:mr.chavada.vaibhav@gmail.com" class="btn-primary magnetic-btn final-cta" id="final-cta">
-                    <span class="btn-glow"></span>
-                    <span class="btn-text">Get In Touch</span>
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-                        <polyline points="22,6 12,13 2,6" />
-                    </svg>
-                </a>
-                <a href="https://github.com/vaibhav01-coder" target="_blank" class="btn-secondary magnetic-btn">
-                    <span class="btn-text">GitHub Profile</span>
-                </a>
-            </div>
+            <!-- Comic Signal Form -->
+            <form class="panel signal-form" id="signal-form" novalidate>
+                <input type="text" name="_gotcha" class="sr-only-honeypot" aria-hidden="true" tabindex="-1"
+                    autocomplete="off" />
+
+                <div class="form-row">
+                    <div class="form-field">
+                        <label for="signal-name">Name</label>
+                        <input id="signal-name" name="name" type="text" required autocomplete="name" />
+                    </div>
+                    <div class="form-field">
+                        <label for="signal-email">Email</label>
+                        <input id="signal-email" name="email" type="email" required autocomplete="email" />
+                    </div>
+                </div>
+
+                <div class="form-field">
+                    <label for="signal-message">Message</label>
+                    <textarea id="signal-message" name="message" rows="4" maxlength="1000" required></textarea>
+                </div>
+
+                <p class="form-error" id="signal-error" aria-live="polite"></p>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-comic" id="signal-submit">SEND A SIGNAL</button>
+                    <a href="https://github.com/vaibhav01-coder" target="_blank" rel="noopener noreferrer"
+                        class="btn-comic btn-comic-alt">
+                        GitHub Profile
+                    </a>
+                </div>
+
+                <p class="caption form-status" id="signal-status" role="status" aria-live="polite" hidden></p>
+            </form>
         </div>
+
         <div class="final-footer">
-            <p>&copy; 2025 Vaibhav Chavda &middot; Crafted with <span class="heart">♥</span> and lots of ☕</p>
+            <p>&copy; 2025 Vaibhav Chavda &middot; Crafted with <span class="heart" aria-hidden="true">♥</span> and lots
+                of ☕</p>
+            <p class="footer-disclaimer">Fan-inspired design. Not affiliated with Marvel.</p>
         </div>
     </section>
+    </main>
 
-    <!-- Main JS -->
-    <script src="script.js"></script>
 </body>
 
 </html>

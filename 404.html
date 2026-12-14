@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>404 — Wrong Universe | Vaibhav Chavda</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="/style.css" />
+    <script>
+        (function () {
+            try {
+                var u = localStorage.getItem('universe');
+                if (u === 'miles' || u === 'classic') document.documentElement.dataset.universe = u;
+                var v = localStorage.getItem('view');
+                if (v === 'simple' || v === 'comic') {
+                    document.documentElement.dataset.view = v;
+                } else if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                    document.documentElement.dataset.view = 'simple';
+                }
+            } catch (e) {}
+        })();
+    </script>
+</head>
+
+<body class="error-page">
+    <main class="panel error-panel">
+        <p class="caption">ERROR 404</p>
+        <h1 class="section-title error-title">WRONG UNIVERSE, FRIEND.</h1>
+        <p>Looks like this portal doesn't exist in Earth-616 or Earth-1610.</p>
+        <a href="/index.html" class="btn-comic">SWING BACK HOME</a>
+    </main>
+</body>
+
+</html>
