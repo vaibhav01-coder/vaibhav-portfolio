@@ -105,7 +105,7 @@
     <!-- ============ CUSTOM CURSOR (SVG Spider) ============ -->
     <div id="cursor-spider" aria-hidden="true">
         <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
-            <g class="cursor-tingle" stroke="var(--highlight)" stroke-width="2" stroke-linecap="round">
+            <g class="cursor-tingle" stroke="#ffffff" stroke-width="2" stroke-linecap="round">
                 <line x1="16" y1="1" x2="16" y2="5" />
                 <line x1="16" y1="27" x2="16" y2="31" />
                 <line x1="1" y1="16" x2="5" y2="16" />
@@ -113,7 +113,7 @@
                 <line x1="5" y1="5" x2="8" y2="8" />
                 <line x1="24" y1="24" x2="27" y2="27" />
             </g>
-            <g stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round">
+            <g stroke="#ffffff" stroke-width="1.5" stroke-linecap="round">
                 <circle cx="16" cy="13" r="3" fill="var(--primary)" />
                 <ellipse cx="16" cy="19" rx="3.8" ry="4.5" fill="var(--primary)" />
                 <path d="M13 14 L7 10 M13 16 L6 16 M13 18 L7 23 M13 20 L10 26" />
@@ -121,7 +121,9 @@
             </g>
         </svg>
     </div>
-    <div id="cursor-dot" aria-hidden="true"></div>
+
+    <!-- ============ FULL-PAGE 3D WEB BACKGROUND ============ -->
+    <canvas id="web-bg" aria-hidden="true"></canvas>
 
     <!-- ============ SCROLL PROGRESS (Spider on a Thread) ============ -->
     <div id="scroll-thread" aria-hidden="true">
@@ -182,8 +184,6 @@
     <main id="main-content">
         <!-- ============ HERO SECTION ============ -->
         <section id="hero">
-            <canvas id="web-canvas" aria-hidden="true"></canvas>
-
             <!-- Hero Content -->
             <div class="hero-content">
                 <div class="hero-tag caption">

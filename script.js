@@ -187,11 +187,10 @@ function initAll() {
    ========================================================= */
 function initCursor() {
   const spider = document.getElementById('cursor-spider');
-  const dot = document.getElementById('cursor-dot');
-  if (!spider || !dot) return;
+  if (!spider) return;
 
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches || isSimpleView();
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!finePointer || reducedMotion || isSimpleView() || typeof gsap === 'undefined') return;
 
   const tingle = spider.querySelector('.cursor-tingle');
@@ -202,7 +201,6 @@ function initCursor() {
     if (document.hidden) return;
     quickX(e.clientX);
     quickY(e.clientY);
-    gsap.set(dot, { x: e.clientX, y: e.clientY });
   });
 
   const interactives = document.querySelectorAll('a, button, input, textarea, label');
@@ -211,7 +209,6 @@ function initCursor() {
     el.addEventListener('mouseenter', () => {
       if (isTextInput) {
         spider.style.opacity = '0';
-        dot.style.opacity = '0';
         return;
       }
       gsap.to(spider, { scale: 1.3, duration: 0.2, ease: 'back.out(2)' });
@@ -219,14 +216,10 @@ function initCursor() {
     });
     el.addEventListener('mouseleave', () => {
       spider.style.opacity = '1';
-      dot.style.opacity = '1';
       gsap.to(spider, { scale: 1, duration: 0.2 });
       if (tingle) gsap.to(tingle, { scale: 0.6, opacity: 0, duration: 0.2 });
     });
   });
-
-  document.addEventListener('mousedown', () => gsap.to(dot, { scale: 0.7, duration: 0.1 }));
-  document.addEventListener('mouseup', () => gsap.to(dot, { scale: 1, duration: 0.25, ease: 'elastic.out(1, 0.4)' }));
 }
 
 /* =========================================================
@@ -398,25 +391,24 @@ function initEasterEgg() {
 }
 
 /* =========================================================
-   6. HERO WEB CANVAS (3D Orb Spider Web)
+   6. FULL-PAGE 3D WEB BACKGROUND (#web-bg)
    ========================================================= */
 function initWebCanvas() {
-  const canvas = document.getElementById('web-canvas');
-  const hero = document.getElementById('hero');
-  if (!canvas || !hero || isSimpleView()) return;
+  const canvas = document.getElementById('web-bg');
+  if (!canvas || isSimpleView()) return;
 
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
 
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches || isSimpleView();
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const isMobile = () => window.innerWidth <= 768;
   const FOV = 520;
   const MAX_DISP = 28;
 
   let width = 0;
   let height = 0;
-  let mainWeb = null;
-  let sideWeb = null;
+  let docHeight = 0;
+  let webs = [];
   let pointer = { x: null, y: null };
   let curRotX = 0;
   let curRotY = 0;
@@ -424,12 +416,12 @@ function initWebCanvas() {
   let targetRotY = 0;
   let idleAngle = 0;
   let rafId = null;
-  let inView = true;
+  let scrollRafPending = false;
 
-  function buildWeb(radials, rings, maxRadius, cx, cy, baseZ, zTilt, dewCount) {
+  function buildWeb(radials, rings, maxRadius, cx, pageY, baseZ, zTilt, scrollFactor, rotOffset, alphaScale, dewCount) {
     const verts = [];
     for (let r = 0; r < radials; r++) {
-      const angle = (r * Math.PI * 2) / radials;
+      const angle = rotOffset + (r * Math.PI * 2) / radials;
       const cosA = Math.cos(angle);
       const sinA = Math.sin(angle);
       const ringList = [];
@@ -463,8 +455,11 @@ function initWebCanvas() {
       radials,
       rings,
       cx,
-      cy,
-      hub: { rx: 0, ry: 0, rz: baseZ - zTilt, px: cx, py: cy, pz: baseZ - zTilt, scale: 1 },
+      pageY,
+      boundR: maxRadius * 1.15,
+      scrollFactor,
+      alphaScale,
+      hub: { rx: 0, ry: 0, rz: baseZ - zTilt, px: cx, py: pageY, pz: baseZ - zTilt, scale: 1 },
       verts,
       dewdrops,
     };
@@ -472,32 +467,46 @@ function initWebCanvas() {
 
   function createWebs() {
     const mobile = isMobile();
-    const baseRadius = Math.min(width, height) * 0.56;
-    mainWeb = buildWeb(
-      mobile ? 12 : 16,
-      mobile ? 9 : 14,
-      baseRadius,
-      width * 0.52,
-      height * 0.5,
-      20,
-      60,
-      mobile ? 0 : 8
-    );
-    sideWeb = mobile
-      ? null
-      : buildWeb(12, 9, baseRadius * 0.4, width * 0.85, height * 0.24, 140, 35, 0);
+    const radials = mobile ? 10 : 14;
+    const rings = mobile ? 7 : 10;
+    const step = mobile ? 850 : 700;
+    const minR = mobile ? 180 : 260;
+    const maxR = mobile ? 300 : 520;
+    docHeight = Math.max(document.documentElement.scrollHeight, window.innerHeight);
+
+    const list = [];
+    const count = Math.max(2, Math.ceil(docHeight / step));
+
+    for (let i = 0; i < count; i++) {
+      const isLeft = i % 2 === 0;
+      const depthT = (i % 3) / 2; // 0 = near, 0.5 = mid, 1 = far
+      const scrollFactor = 1 - depthT * 0.45; // 1.0 (near) down to 0.55 (far)
+      const radius = maxR - depthT * (maxR - minR);
+      const baseZ = 10 + depthT * 130;
+      const zTilt = 55 - depthT * 20;
+      const alphaScale = 1 - depthT * 0.45; // Subtle: 0.55 to 1.0
+      const edgeOffset = width * (0.04 + ((i * 7) % 10) * 0.008);
+      const cx = isLeft ? edgeOffset : width - edgeOffset;
+      const pageY = i * step + (i === 0 ? 180 : 260);
+      const rotOffset = (i * 0.47) % (Math.PI * 2);
+      const dewCount = mobile ? 0 : 6;
+
+      list.push(buildWeb(radials, rings, radius, cx, pageY, baseZ, zTilt, scrollFactor, rotOffset, alphaScale, dewCount));
+    }
+
+    webs = list;
   }
 
   function resize() {
-    const rect = hero.getBoundingClientRect();
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    width = rect.width;
-    height = rect.height;
+    width = window.innerWidth;
+    height = window.innerHeight;
     canvas.width = Math.floor(width * dpr);
     canvas.height = Math.floor(height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     createWebs();
     if (reducedMotion) drawFrame(false);
+    else startLoop();
   }
 
   function getColors() {
@@ -521,17 +530,15 @@ function initWebCanvas() {
     out.scale = scale;
   }
 
-  function textFadeFactor(x, y) {
-    // Soften web opacity behind hero text block for readability
-    const dx = (x - width * 0.48) / (width * 0.28 || 1);
-    const dy = (y - height * 0.48) / (height * 0.26 || 1);
-    const d2 = dx * dx + dy * dy;
-    return d2 < 1 ? 0.35 + 0.65 * d2 : 1;
+  function centerFadeFactor(x) {
+    // Attenuate webs overlapping the center 50% of viewport width
+    if (width <= 0) return 1;
+    const norm = Math.abs(x - width * 0.5) / (width * 0.25);
+    return norm < 1 ? 0.3 + 0.7 * norm : 1;
   }
 
-  function updateAndDrawWeb(web, step, cosX, sinX, cosY, sinY, colors, alphaScale) {
-    if (!web) return;
-    projectPoint(web.hub.rx, web.hub.ry, web.hub.rz, web.cx, web.cy, cosX, sinX, cosY, sinY, web.hub);
+  function updateAndDrawWeb(web, screenY, step, cosX, sinX, cosY, sinY, colors) {
+    projectPoint(web.hub.rx, web.hub.ry, web.hub.rz, web.cx, screenY, cosX, sinX, cosY, sinY, web.hub);
 
     const hasPointer = pointer.x !== null && pointer.y !== null;
 
@@ -553,7 +560,7 @@ function initWebCanvas() {
           v.ry + v.dy,
           v.rz + v.dz,
           web.cx,
-          web.cy,
+          screenY,
           cosX, sinX, cosY, sinY,
           v
         );
@@ -582,9 +589,9 @@ function initWebCanvas() {
       for (let k = 0; k < web.rings; k++) {
         const curr = ringList[k];
         const depth = Math.max(0.25, Math.min(1.2, curr.scale));
-        const fade = textFadeFactor((prev.px + curr.px) * 0.5, (prev.py + curr.py) * 0.5);
+        const fade = centerFadeFactor((prev.px + curr.px) * 0.5);
         ctx.strokeStyle = curr.nearMouse ? colors.primary : colors.text;
-        ctx.globalAlpha = (curr.nearMouse ? 0.55 : 0.22 * depth) * fade * alphaScale;
+        ctx.globalAlpha = (curr.nearMouse ? 0.55 : 0.24 * depth) * fade * web.alphaScale;
         ctx.lineWidth = curr.nearMouse ? 1.4 : 0.85 * depth;
         ctx.beginPath();
         ctx.moveTo(prev.px, prev.py);
@@ -604,11 +611,11 @@ function initWebCanvas() {
         const ctrlX = midX + (web.hub.px - midX) * 0.08;
         const ctrlY = midY + (web.hub.py - midY) * 0.08;
         const depth = Math.max(0.25, Math.min(1.2, (v1.scale + v2.scale) * 0.5));
-        const fade = textFadeFactor(midX, midY);
+        const fade = centerFadeFactor(midX);
         const hi = v1.nearMouse || v2.nearMouse;
 
         ctx.strokeStyle = hi ? colors.primary : colors.text;
-        ctx.globalAlpha = (hi ? 0.5 : 0.18 * depth) * fade * alphaScale;
+        ctx.globalAlpha = (hi ? 0.5 : 0.2 * depth) * fade * web.alphaScale;
         ctx.lineWidth = hi ? 1.3 : 0.75 * depth;
         ctx.beginPath();
         ctx.moveTo(v1.px, v1.py);
@@ -626,7 +633,7 @@ function initWebCanvas() {
       for (let i = 0; i < web.dewdrops.length; i++) {
         const d = web.dewdrops[i];
         const v = web.verts[d.r][d.k];
-        ctx.globalAlpha = 0.6 * textFadeFactor(v.px, v.py) * alphaScale;
+        ctx.globalAlpha = 0.6 * centerFadeFactor(v.px) * web.alphaScale;
         ctx.beginPath();
         ctx.arc(v.px, v.py, d.radius * Math.max(0.7, v.scale), 0, Math.PI * 2);
         ctx.fill();
@@ -642,29 +649,52 @@ function initWebCanvas() {
       curRotX += (targetRotX - curRotX) * 0.05;
       curRotY += (targetRotY - curRotY) * 0.05;
     }
-    const cosX = Math.cos(curRotX);
-    const sinX = Math.sin(curRotX);
-    const cosY = Math.cos(curRotY + idleAngle);
-    const sinY = Math.sin(curRotY + idleAngle);
+
+    const scrollY = window.scrollY;
+    const maxDrawn = isMobile() ? 3 : 6;
     const colors = getColors();
+    let drawn = 0;
 
     ctx.save();
-    updateAndDrawWeb(sideWeb, step, cosX, sinX, cosY, sinY, colors, 0.55);
-    updateAndDrawWeb(mainWeb, step, cosX, sinX, cosY, sinY, colors, 1);
+    for (let i = 0; i < webs.length; i++) {
+      if (drawn >= maxDrawn) break;
+      const web = webs[i];
+      const screenY = web.pageY - scrollY * web.scrollFactor;
+      if (screenY + web.boundR < -40 || screenY - web.boundR > height + 40) continue;
+
+      const rx = curRotX * web.scrollFactor;
+      const ry = curRotY * web.scrollFactor + idleAngle;
+      updateAndDrawWeb(
+        web,
+        screenY,
+        step,
+        Math.cos(rx),
+        Math.sin(rx),
+        Math.cos(ry),
+        Math.sin(ry),
+        colors
+      );
+      drawn++;
+    }
     ctx.restore();
+    return drawn;
   }
 
   function loop() {
-    if (!inView || document.hidden || reducedMotion || isSimpleView()) {
+    if (document.hidden || reducedMotion || isSimpleView()) {
       rafId = null;
       return;
     }
-    drawFrame(true);
+    const drawn = drawFrame(true);
+    if (drawn === 0) {
+      rafId = null;
+      return;
+    }
     rafId = requestAnimationFrame(loop);
   }
 
   function startLoop() {
-    if (!rafId && inView && !document.hidden && !reducedMotion && !isSimpleView()) {
+    if (!rafId && !document.hidden && !reducedMotion && !isSimpleView()) {
       rafId = requestAnimationFrame(loop);
     }
   }
@@ -677,52 +707,70 @@ function initWebCanvas() {
   }
 
   function updatePointer(clientX, clientY) {
-    const rect = hero.getBoundingClientRect();
-    pointer.x = clientX - rect.left;
-    pointer.y = clientY - rect.top;
-    const nx = width > 0 ? (pointer.x / width) * 2 - 1 : 0;
-    const ny = height > 0 ? (pointer.y / height) * 2 - 1 : 0;
+    pointer.x = clientX;
+    pointer.y = clientY;
+    const nx = width > 0 ? (clientX / width) * 2 - 1 : 0;
+    const ny = height > 0 ? (clientY / height) * 2 - 1 : 0;
     targetRotY = Math.max(-0.35, Math.min(0.35, nx * 0.35));
     targetRotX = Math.max(-0.35, Math.min(0.35, -ny * 0.35));
   }
 
-  hero.addEventListener('mousemove', (e) => updatePointer(e.clientX, e.clientY));
-  hero.addEventListener('mouseleave', () => {
+  window.addEventListener('mousemove', (e) => updatePointer(e.clientX, e.clientY), { passive: true });
+  window.addEventListener('mouseleave', () => {
     pointer.x = null;
     pointer.y = null;
     targetRotX = 0;
     targetRotY = 0;
   });
 
-  hero.addEventListener('touchmove', (e) => {
+  window.addEventListener('touchmove', (e) => {
     if (!e.touches[0]) return;
     updatePointer(e.touches[0].clientX, e.touches[0].clientY);
   }, { passive: true });
 
-  hero.addEventListener('touchend', () => {
+  window.addEventListener('touchend', () => {
     pointer.x = null;
     pointer.y = null;
     targetRotX = 0;
     targetRotY = 0;
   });
 
-  const observer = new IntersectionObserver((entries) => {
-    inView = entries[0]?.isIntersecting ?? true;
-    if (inView) startLoop();
-    else stopLoop();
-  }, { threshold: 0.05 });
-  observer.observe(hero);
+  window.addEventListener('scroll', () => {
+    if (reducedMotion) {
+      if (!scrollRafPending) {
+        scrollRafPending = true;
+        requestAnimationFrame(() => {
+          scrollRafPending = false;
+          drawFrame(false);
+        });
+      }
+    } else {
+      startLoop();
+    }
+  }, { passive: true });
 
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) stopLoop();
-    else startLoop();
+    else if (!reducedMotion) startLoop();
   });
 
   let canvasResizeTimer;
-  window.addEventListener('resize', () => {
+  function scheduleRebuild() {
     clearTimeout(canvasResizeTimer);
     canvasResizeTimer = setTimeout(resize, 200);
-  });
+  }
+  window.addEventListener('resize', scheduleRebuild);
+
+  if (typeof ResizeObserver !== 'undefined') {
+    const bodyObserver = new ResizeObserver(() => {
+      if (Math.abs(document.documentElement.scrollHeight - docHeight) > 40) {
+        scheduleRebuild();
+      }
+    });
+    bodyObserver.observe(document.body);
+  }
+
+  window.addEventListener('load', scheduleRebuild);
 
   resize();
   if (reducedMotion) {

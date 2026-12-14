@@ -333,8 +333,7 @@ ul {
 /* =========================================================
    CUSTOM CURSOR (SVG Spider — Fine Pointer Only)
    ========================================================= */
-#cursor-spider,
-#cursor-dot {
+#cursor-spider {
     display: none;
 }
 
@@ -359,26 +358,30 @@ ul {
         transform: translate(-50%, -50%);
     }
 
+    #cursor-spider svg {
+        display: block;
+        filter: drop-shadow(0 0 2px #000);
+    }
+
     .cursor-tingle {
         opacity: 0;
         transform-origin: center;
         transform: scale(0.6);
     }
+}
 
-    #cursor-dot {
-        display: block;
-        position: fixed;
-        top: 0;
-        left: 0;
-        z-index: 991;
-        pointer-events: none;
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        background: var(--highlight);
-        border: 1.5px solid var(--ink);
-        transform: translate(-50%, -50%);
-    }
+#web-bg {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+#main-content {
+    position: relative;
+    z-index: 2;
 }
 
 /* =========================================================
@@ -652,15 +655,6 @@ ul {
     justify-content: center;
     position: relative;
     overflow: hidden;
-}
-
-#web-canvas {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 0;
-    pointer-events: none;
 }
 
 /* Hero Content */
@@ -2135,11 +2129,10 @@ ul {
 [data-view="simple"] body::before,
 [data-view="simple"] #loading-screen,
 [data-view="simple"] #cursor-spider,
-[data-view="simple"] #cursor-dot,
 [data-view="simple"] #scroll-thread,
 [data-view="simple"] #scroll-progress-bar,
 [data-view="simple"] #web-shooter-svg,
-[data-view="simple"] #web-canvas,
+[data-view="simple"] #web-bg,
 [data-view="simple"] .story-burst,
 [data-view="simple"] .card-burst {
     display: none !important;
