@@ -398,7 +398,7 @@ function initEasterEgg() {
 }
 
 /* =========================================================
-   6. HERO WEB CANVAS
+   6. HERO WEB CANVAS (3D Orb Spider Web)
    ========================================================= */
 function initWebCanvas() {
   const canvas = document.getElementById('web-canvas');
@@ -410,23 +410,82 @@ function initWebCanvas() {
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches || isSimpleView();
   const isMobile = () => window.innerWidth <= 768;
+  const FOV = 520;
+  const MAX_DISP = 28;
 
   let width = 0;
   let height = 0;
-  let nodes = [];
+  let mainWeb = null;
+  let sideWeb = null;
   let pointer = { x: null, y: null };
+  let curRotX = 0;
+  let curRotY = 0;
+  let targetRotX = 0;
+  let targetRotY = 0;
+  let idleAngle = 0;
   let rafId = null;
   let inView = true;
 
-  function createNodes() {
-    const count = isMobile() ? 35 : 70;
-    nodes = Array.from({ length: count }, () => ({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      vx: (Math.random() - 0.5) * 0.55,
-      vy: (Math.random() - 0.5) * 0.55,
-      r: Math.random() * 1.5 + 1,
-    }));
+  function buildWeb(radials, rings, maxRadius, cx, cy, baseZ, zTilt, dewCount) {
+    const verts = [];
+    for (let r = 0; r < radials; r++) {
+      const angle = (r * Math.PI * 2) / radials;
+      const cosA = Math.cos(angle);
+      const sinA = Math.sin(angle);
+      const ringList = [];
+      for (let k = 0; k < rings; k++) {
+        const t = (k + 1) / rings;
+        const rad = maxRadius * t;
+        ringList.push({
+          rx: cosA * rad,
+          ry: sinA * rad,
+          rz: baseZ + (t * 2 - 1) * zTilt,
+          dx: 0, dy: 0, dz: 0,
+          vx: 0, vy: 0, vz: 0,
+          px: 0, py: 0, pz: 0,
+          scale: 1,
+          nearMouse: false,
+        });
+      }
+      verts.push(ringList);
+    }
+
+    const dewdrops = [];
+    for (let i = 0; i < dewCount; i++) {
+      dewdrops.push({
+        r: Math.floor(Math.random() * radials),
+        k: Math.min(rings - 1, Math.floor(2 + Math.random() * (rings - 2))),
+        radius: 1.5 + Math.random(),
+      });
+    }
+
+    return {
+      radials,
+      rings,
+      cx,
+      cy,
+      hub: { rx: 0, ry: 0, rz: baseZ - zTilt, px: cx, py: cy, pz: baseZ - zTilt, scale: 1 },
+      verts,
+      dewdrops,
+    };
+  }
+
+  function createWebs() {
+    const mobile = isMobile();
+    const baseRadius = Math.min(width, height) * 0.56;
+    mainWeb = buildWeb(
+      mobile ? 12 : 16,
+      mobile ? 9 : 14,
+      baseRadius,
+      width * 0.52,
+      height * 0.5,
+      20,
+      60,
+      mobile ? 0 : 8
+    );
+    sideWeb = mobile
+      ? null
+      : buildWeb(12, 9, baseRadius * 0.4, width * 0.85, height * 0.24, 140, 35, 0);
   }
 
   function resize() {
@@ -437,70 +496,166 @@ function initWebCanvas() {
     canvas.width = Math.floor(width * dpr);
     canvas.height = Math.floor(height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    createNodes();
+    createWebs();
     if (reducedMotion) drawFrame(false);
   }
 
-  function getPrimaryColor() {
-    return getComputedStyle(document.documentElement).getPropertyValue('--primary').trim() || '#e62429';
+  function getColors() {
+    const styles = getComputedStyle(document.documentElement);
+    return {
+      primary: styles.getPropertyValue('--primary').trim() || '#e62429',
+      text: styles.getPropertyValue('--text').trim() || '#f1f5f9',
+    };
+  }
+
+  function projectPoint(rx, ry, rz, cx, cy, cosX, sinX, cosY, sinY, out) {
+    const x1 = rx * cosY - rz * sinY;
+    const z1 = rx * sinY + rz * cosY;
+    const y2 = ry * cosX - z1 * sinX;
+    const z2 = ry * sinX + z1 * cosX;
+    const denom = Math.max(60, FOV + z2);
+    const scale = FOV / denom;
+    out.px = cx + x1 * scale;
+    out.py = cy + y2 * scale;
+    out.pz = z2;
+    out.scale = scale;
+  }
+
+  function textFadeFactor(x, y) {
+    // Soften web opacity behind hero text block for readability
+    const dx = (x - width * 0.48) / (width * 0.28 || 1);
+    const dy = (y - height * 0.48) / (height * 0.26 || 1);
+    const d2 = dx * dx + dy * dy;
+    return d2 < 1 ? 0.35 + 0.65 * d2 : 1;
+  }
+
+  function updateAndDrawWeb(web, step, cosX, sinX, cosY, sinY, colors, alphaScale) {
+    if (!web) return;
+    projectPoint(web.hub.rx, web.hub.ry, web.hub.rz, web.cx, web.cy, cosX, sinX, cosY, sinY, web.hub);
+
+    const hasPointer = pointer.x !== null && pointer.y !== null;
+
+    for (let r = 0; r < web.radials; r++) {
+      const ringList = web.verts[r];
+      for (let k = 0; k < web.rings; k++) {
+        const v = ringList[k];
+        if (step) {
+          v.vx = (v.vx - v.dx * 0.08) * 0.88;
+          v.vy = (v.vy - v.dy * 0.08) * 0.88;
+          v.vz = (v.vz - v.dz * 0.08) * 0.88;
+          v.dx = Math.max(-MAX_DISP, Math.min(MAX_DISP, v.dx + v.vx));
+          v.dy = Math.max(-MAX_DISP, Math.min(MAX_DISP, v.dy + v.vy));
+          v.dz = Math.max(-45, Math.min(45, v.dz + v.vz));
+        }
+
+        projectPoint(
+          v.rx + v.dx,
+          v.ry + v.dy,
+          v.rz + v.dz,
+          web.cx,
+          web.cy,
+          cosX, sinX, cosY, sinY,
+          v
+        );
+
+        v.nearMouse = false;
+        if (step && hasPointer) {
+          const pdx = v.px - pointer.x;
+          const pdy = v.py - pointer.y;
+          const dist = Math.hypot(pdx, pdy);
+          if (dist < 140) {
+            v.nearMouse = true;
+            const force = (1 - dist / 140) * 1.4;
+            const inv = dist > 1 ? 1 / dist : 0;
+            v.vx += pdx * inv * force;
+            v.vy += pdy * inv * force;
+            v.vz += force * 2.2;
+          }
+        }
+      }
+    }
+
+    // Draw radial threads
+    for (let r = 0; r < web.radials; r++) {
+      const ringList = web.verts[r];
+      let prev = web.hub;
+      for (let k = 0; k < web.rings; k++) {
+        const curr = ringList[k];
+        const depth = Math.max(0.25, Math.min(1.2, curr.scale));
+        const fade = textFadeFactor((prev.px + curr.px) * 0.5, (prev.py + curr.py) * 0.5);
+        ctx.strokeStyle = curr.nearMouse ? colors.primary : colors.text;
+        ctx.globalAlpha = (curr.nearMouse ? 0.55 : 0.22 * depth) * fade * alphaScale;
+        ctx.lineWidth = curr.nearMouse ? 1.4 : 0.85 * depth;
+        ctx.beginPath();
+        ctx.moveTo(prev.px, prev.py);
+        ctx.lineTo(curr.px, curr.py);
+        ctx.stroke();
+        prev = curr;
+      }
+    }
+
+    // Draw sagging ring curves
+    for (let k = 0; k < web.rings; k++) {
+      for (let r = 0; r < web.radials; r++) {
+        const v1 = web.verts[r][k];
+        const v2 = web.verts[(r + 1) % web.radials][k];
+        const midX = (v1.px + v2.px) * 0.5;
+        const midY = (v1.py + v2.py) * 0.5;
+        const ctrlX = midX + (web.hub.px - midX) * 0.08;
+        const ctrlY = midY + (web.hub.py - midY) * 0.08;
+        const depth = Math.max(0.25, Math.min(1.2, (v1.scale + v2.scale) * 0.5));
+        const fade = textFadeFactor(midX, midY);
+        const hi = v1.nearMouse || v2.nearMouse;
+
+        ctx.strokeStyle = hi ? colors.primary : colors.text;
+        ctx.globalAlpha = (hi ? 0.5 : 0.18 * depth) * fade * alphaScale;
+        ctx.lineWidth = hi ? 1.3 : 0.75 * depth;
+        ctx.beginPath();
+        ctx.moveTo(v1.px, v1.py);
+        ctx.quadraticCurveTo(ctrlX, ctrlY, v2.px, v2.py);
+        ctx.stroke();
+      }
+    }
+
+    // Draw dewdrops (desktop only)
+    if (web.dewdrops.length) {
+      ctx.save();
+      ctx.fillStyle = '#ffffff';
+      ctx.shadowColor = '#ffffff';
+      ctx.shadowBlur = 6;
+      for (let i = 0; i < web.dewdrops.length; i++) {
+        const d = web.dewdrops[i];
+        const v = web.verts[d.r][d.k];
+        ctx.globalAlpha = 0.6 * textFadeFactor(v.px, v.py) * alphaScale;
+        ctx.beginPath();
+        ctx.arc(v.px, v.py, d.radius * Math.max(0.7, v.scale), 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
   }
 
   function drawFrame(step = true) {
     ctx.clearRect(0, 0, width, height);
-    const primary = getPrimaryColor();
-
-    for (let i = 0; i < nodes.length; i++) {
-      const n = nodes[i];
-      if (step) {
-        n.x += n.vx;
-        n.y += n.vy;
-        if (n.x <= 0 || n.x >= width) n.vx *= -1;
-        if (n.y <= 0 || n.y >= height) n.vy *= -1;
-        n.x = Math.max(0, Math.min(width, n.x));
-        n.y = Math.max(0, Math.min(height, n.y));
-      }
-
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
-      ctx.beginPath();
-      ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-      ctx.fill();
-
-      for (let j = i + 1; j < nodes.length; j++) {
-        const m = nodes[j];
-        const dx = n.x - m.x;
-        const dy = n.y - m.y;
-        const dist = Math.hypot(dx, dy);
-        if (dist < 120) {
-          ctx.strokeStyle = `rgba(255, 255, 255, ${(1 - dist / 120) * 0.45})`;
-          ctx.lineWidth = 0.6;
-          ctx.beginPath();
-          ctx.moveTo(n.x, n.y);
-          ctx.lineTo(m.x, m.y);
-          ctx.stroke();
-        }
-      }
-
-      if (pointer.x !== null && pointer.y !== null) {
-        const dx = n.x - pointer.x;
-        const dy = n.y - pointer.y;
-        const dist = Math.hypot(dx, dy);
-        if (dist < 160) {
-          ctx.save();
-          ctx.globalAlpha = (1 - dist / 160) * 0.85;
-          ctx.strokeStyle = primary;
-          ctx.lineWidth = 0.9;
-          ctx.beginPath();
-          ctx.moveTo(n.x, n.y);
-          ctx.lineTo(pointer.x, pointer.y);
-          ctx.stroke();
-          ctx.restore();
-        }
-      }
+    if (step) {
+      idleAngle += 0.0004;
+      curRotX += (targetRotX - curRotX) * 0.05;
+      curRotY += (targetRotY - curRotY) * 0.05;
     }
+    const cosX = Math.cos(curRotX);
+    const sinX = Math.sin(curRotX);
+    const cosY = Math.cos(curRotY + idleAngle);
+    const sinY = Math.sin(curRotY + idleAngle);
+    const colors = getColors();
+
+    ctx.save();
+    updateAndDrawWeb(sideWeb, step, cosX, sinX, cosY, sinY, colors, 0.55);
+    updateAndDrawWeb(mainWeb, step, cosX, sinX, cosY, sinY, colors, 1);
+    ctx.restore();
   }
 
   function loop() {
-    if (!inView || document.hidden || reducedMotion) {
+    if (!inView || document.hidden || reducedMotion || isSimpleView()) {
       rafId = null;
       return;
     }
@@ -509,7 +664,7 @@ function initWebCanvas() {
   }
 
   function startLoop() {
-    if (!rafId && inView && !document.hidden && !reducedMotion) {
+    if (!rafId && inView && !document.hidden && !reducedMotion && !isSimpleView()) {
       rafId = requestAnimationFrame(loop);
     }
   }
@@ -521,27 +676,34 @@ function initWebCanvas() {
     }
   }
 
-  hero.addEventListener('mousemove', (e) => {
+  function updatePointer(clientX, clientY) {
     const rect = hero.getBoundingClientRect();
-    pointer.x = e.clientX - rect.left;
-    pointer.y = e.clientY - rect.top;
-  });
+    pointer.x = clientX - rect.left;
+    pointer.y = clientY - rect.top;
+    const nx = width > 0 ? (pointer.x / width) * 2 - 1 : 0;
+    const ny = height > 0 ? (pointer.y / height) * 2 - 1 : 0;
+    targetRotY = Math.max(-0.35, Math.min(0.35, nx * 0.35));
+    targetRotX = Math.max(-0.35, Math.min(0.35, -ny * 0.35));
+  }
 
+  hero.addEventListener('mousemove', (e) => updatePointer(e.clientX, e.clientY));
   hero.addEventListener('mouseleave', () => {
     pointer.x = null;
     pointer.y = null;
+    targetRotX = 0;
+    targetRotY = 0;
   });
 
   hero.addEventListener('touchmove', (e) => {
     if (!e.touches[0]) return;
-    const rect = hero.getBoundingClientRect();
-    pointer.x = e.touches[0].clientX - rect.left;
-    pointer.y = e.touches[0].clientY - rect.top;
+    updatePointer(e.touches[0].clientX, e.touches[0].clientY);
   }, { passive: true });
 
   hero.addEventListener('touchend', () => {
     pointer.x = null;
     pointer.y = null;
+    targetRotX = 0;
+    targetRotY = 0;
   });
 
   const observer = new IntersectionObserver((entries) => {

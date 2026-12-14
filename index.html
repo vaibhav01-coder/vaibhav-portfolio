@@ -1,3 +1,4 @@
+9FED-25789FED-2578
 <!DOCTYPE html>
 <html lang="en">
 
@@ -36,7 +37,7 @@
                 } else if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
                     document.documentElement.dataset.view = 'simple';
                 }
-            } catch (e) {}
+            } catch (e) { }
         })();
     </script>
 
@@ -168,7 +169,8 @@
             </ul>
             <div class="nav-actions">
                 <button class="simple-view-btn" id="view-toggle" type="button" aria-pressed="false">SIMPLE VIEW</button>
-                <button class="universe-btn" id="universe-toggle" type="button" aria-label="Switch universe">616</button>
+                <button class="universe-btn" id="universe-toggle" type="button"
+                    aria-label="Switch universe">616</button>
                 <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation"
                     aria-expanded="false">
                     <span></span><span></span><span></span>
@@ -178,587 +180,597 @@
     </nav>
 
     <main id="main-content">
-    <!-- ============ HERO SECTION ============ -->
-    <section id="hero">
-        <canvas id="web-canvas" aria-hidden="true"></canvas>
+        <!-- ============ HERO SECTION ============ -->
+        <section id="hero">
+            <canvas id="web-canvas" aria-hidden="true"></canvas>
 
-        <!-- Hero Content -->
-        <div class="hero-content">
-            <div class="hero-tag caption">
-                <span class="tag-dot"></span>
-                <span>Available for opportunities</span>
-            </div>
-
-            <h1 class="hero-title">
-                <span class="hero-line" id="hero-line-1">Hi, I'm</span>
-                <span class="hero-name" id="hero-name" data-text="Vaibhav Chavda">Vaibhav Chavda</span>
-                <span class="hero-line typing-line" id="hero-subtitle">
-                    <span id="typed-text"></span><span class="cursor-blink">|</span>
-                </span>
-            </h1>
-
-            <p class="hero-desc" id="hero-desc">
-                Crafting immersive digital experiences at the intersection of technology and creativity.
-            </p>
-
-            <div class="hero-buttons">
-                <button class="btn-comic" id="btn-projects" type="button"
-                    onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">
-                    <span class="btn-text">VIEW MISSIONS</span>
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                        <path d="M5 12h14M12 5l7 7-7 7" />
-                    </svg>
-                </button>
-                <button class="btn-comic btn-comic-alt" id="btn-contact" type="button"
-                    onclick="document.getElementById('contact-final').scrollIntoView({behavior:'smooth'})">
-                    <span class="btn-text">SEND A SIGNAL</span>
-                </button>
-            </div>
-
-            <!-- Stats Row -->
-            <div class="hero-stats" id="hero-stats">
-                <div class="stat-item panel">
-                    <span class="stat-num" data-target="3">0</span>
-                    <span class="stat-label">Projects</span>
+            <!-- Hero Content -->
+            <div class="hero-content">
+                <div class="hero-tag caption">
+                    <span class="tag-dot"></span>
+                    <span>Available for opportunities</span>
                 </div>
-                <div class="stat-item panel">
-                    <span class="stat-num" data-target="2">0</span>
-                    <span class="stat-label">Years Coding</span>
-                </div>
-                <div class="stat-item panel">
-                    <span class="stat-num" data-target="6">0</span>
-                    <span class="stat-label">Technologies</span>
-                </div>
-            </div>
-        </div>
 
-        <!-- Scroll Indicator -->
-        <div class="scroll-indicator" id="scroll-indicator">
-            <div class="scroll-mouse">
-                <div class="scroll-wheel"></div>
-            </div>
-            <span>Scroll to explore</span>
-        </div>
-    </section>
+                <h1 class="hero-title">
+                    <span class="hero-line" id="hero-line-1">Hi, I'm</span>
+                    <span class="hero-name" id="hero-name" data-text="Vaibhav Chavda">Vaibhav Chavda</span>
+                    <span class="hero-line typing-line" id="hero-subtitle">
+                        <span id="typed-text"></span><span class="cursor-blink">|</span>
+                    </span>
+                </h1>
 
-    <!-- ============ STORYTELLING SECTIONS ============ -->
-    <section id="story" class="story-section container">
-        <div class="section-header">
-            <p class="caption">ISSUE #1 - ORIGIN</p>
-            <h2 class="section-title">Origin Story</h2>
-        </div>
-
-        <div class="story-comic-grid">
-            <svg class="story-burst" viewBox="0 0 200 200" aria-hidden="true">
-                <polygon fill="currentColor"
-                    points="100,4 121,62 182,36 146,88 196,118 136,128 158,186 104,148 64,194 72,134 12,140 56,96 14,52 74,66" />
-            </svg>
-
-            <article class="panel story-panel story-panel-wide" id="story-1">
-                <span class="caption panel-label">PANEL 1</span>
-                <h3 class="story-heading">My journey started with <span class="story-highlight">curiosity</span> about
-                    technology.</h3>
-                <p class="story-body">The first time I touched a computer, I was mesmerized. That curiosity grew into a
-                    passion — an unstoppable drive to understand how things work and to build something of my own.</p>
-            </article>
-
-            <article class="panel story-panel story-panel-tall" id="story-2">
-                <span class="caption panel-label">PANEL 2</span>
-                <h3 class="story-heading">I began <span class="story-highlight">learning programming</span> and
-                    experimenting with building projects.</h3>
-                <p class="story-body">Line by line, project by project — I learned to transform abstract ideas into
-                    real, working software. Every bug fixed was a lesson, every project completed a milestone.</p>
-            </article>
-
-            <article class="panel story-panel story-panel-small" id="story-3">
-                <span class="caption panel-label">PANEL 3</span>
-                <h3 class="story-heading">I enjoy <span class="story-highlight">building software</span> and exploring
-                    hackathons.</h3>
-                <p class="story-body">Hackathons are where I thrive — 24-hour sprints of innovation, collaboration, and
-                    relentless building. It's where ideas become prototypes and developers become problem-solvers.</p>
-            </article>
-        </div>
-    </section>
-
-    <!-- ============ TIMELINE SECTION ============ -->
-    <section id="timeline" class="timeline-section container">
-        <div class="section-header">
-            <p class="caption">THE STORY SO FAR</p>
-            <h2 class="section-title">Chapters</h2>
-            <p class="section-subtitle">A timeline of growth, learning, and building.</p>
-        </div>
-
-        <div class="timeline-container">
-            <div class="timeline-thread" aria-hidden="true">
-                <div class="timeline-thread-fill" id="timeline-line-fill"></div>
-            </div>
-
-            <div class="timeline-strip">
-                <article class="panel timeline-card" id="tl-1">
-                    <div class="chapter-top">
-                        <span class="chapter-label">CHAPTER 01</span>
-                    </div>
-                    <div class="chapter-meta">
-                        <span class="node-year">2022</span>
-                        <span class="tl-card-tag">Beginning</span>
-                    </div>
-                    <h3 class="tl-card-title">Started Learning Programming</h3>
-                    <p class="tl-card-desc">Discovered the world of code and took my first steps into programming.
-                        Started with fundamentals, building a strong base.</p>
-                </article>
-
-                <article class="panel timeline-card" id="tl-2">
-                    <div class="chapter-top">
-                        <span class="chapter-label">CHAPTER 02</span>
-                    </div>
-                    <div class="chapter-meta">
-                        <span class="node-year">2023</span>
-                        <span class="tl-card-tag">Building</span>
-                    </div>
-                    <h3 class="tl-card-title">Built My First Projects</h3>
-                    <p class="tl-card-desc">Transformed knowledge into reality. Built real applications — from weather
-                        apps to utility tools that solve actual problems.</p>
-                </article>
-
-                <article class="panel timeline-card chapter-active" id="tl-3">
-                    <div class="chapter-top">
-                        <span class="chapter-label">CHAPTER 03</span>
-                        <span class="caption chapter-now">NOW</span>
-                    </div>
-                    <div class="chapter-meta">
-                        <span class="node-year">2024</span>
-                        <span class="tl-card-tag">Exploring</span>
-                    </div>
-                    <h3 class="tl-card-title">Exploring Development &amp; Hackathons</h3>
-                    <p class="tl-card-desc">Dove deep into software development, computer engineering, and the exciting
-                        world of hackathons. Built Vigil and Redactra.</p>
-                </article>
-
-                <article class="panel timeline-card card-future" id="tl-4">
-                    <div class="chapter-top">
-                        <span class="chapter-label">CHAPTER 04</span>
-                    </div>
-                    <div class="chapter-meta">
-                        <span class="node-year">Future</span>
-                        <span class="tl-card-tag">Upcoming</span>
-                    </div>
-                    <h3 class="tl-card-title">Building Innovative Technology Solutions</h3>
-                    <p class="tl-card-desc">The journey continues. Building technology that matters, contributing to
-                        open source, and creating solutions that impact lives.</p>
-                </article>
-            </div>
-        </div>
-    </section>
-
-    <!-- ============ PROJECTS SECTION ============ -->
-    <section id="projects" class="projects-section container">
-        <div class="section-header">
-            <p class="caption">CHOOSE YOUR MISSION</p>
-            <h2 class="section-title">Missions</h2>
-            <p class="section-subtitle">Each project is a story of a problem solved, a challenge overcome.</p>
-        </div>
-
-        <div class="projects-grid" id="projects-grid">
-
-            <!-- Project 1: Vigil -->
-            <article class="panel project-card" data-github="https://github.com/vaibhav01-coder/Vigil"
-                data-live="https://vigil-sooty-nine.vercel.app" data-tech="Python · Digital Forensics · NTFS">
-                <div class="card-burst" aria-hidden="true">
-                    <svg viewBox="0 0 120 120">
-                        <polygon fill="var(--highlight)" stroke="var(--ink)" stroke-width="4"
-                            points="60,4 74,34 108,20 90,50 118,68 86,78 96,110 64,90 42,116 44,82 10,84 34,58 12,30 46,38" />
-                    </svg>
-                    <span class="burst-word">POW!</span>
-                </div>
-                <div class="card-top">
-                    <span class="mission-num">MISSION #01</span>
-                    <span class="caption mission-status">LIVE</span>
-                </div>
-                <h3 class="card-title">Vigil</h3>
-                <p class="card-desc">Live Tampering Detection via NTFS Journal Inconsistency. A digital forensics
-                    tool that detects anti-forensic activity by analyzing mismatches between NTFS $LogFile and
-                    $UsnJrnl records.</p>
-                <div class="card-tech-stack">
-                    <span class="tech-sticker">Python</span>
-                    <span class="tech-sticker">Forensics</span>
-                    <span class="tech-sticker">NTFS</span>
-                </div>
-                <div class="card-actions">
-                    <a href="https://vigil-sooty-nine.vercel.app" target="_blank" rel="noopener noreferrer"
-                        class="btn-comic">
-                        LIVE
-                    </a>
-                    <a href="https://github.com/vaibhav01-coder/Vigil" target="_blank" rel="noopener noreferrer"
-                        class="btn-comic btn-comic-alt">
-                        GITHUB
-                    </a>
-                </div>
-            </article>
-
-            <!-- Project 2: Redactra -->
-            <article class="panel project-card"
-                data-github="https://github.com/vaibhav01-coder/redactra-pii-sanitization-platform"
-                data-tech="Python · AI · Security">
-                <div class="card-burst" aria-hidden="true">
-                    <svg viewBox="0 0 120 120">
-                        <polygon fill="var(--highlight)" stroke="var(--ink)" stroke-width="4"
-                            points="60,4 74,34 108,20 90,50 118,68 86,78 96,110 64,90 42,116 44,82 10,84 34,58 12,30 46,38" />
-                    </svg>
-                    <span class="burst-word">BAM!</span>
-                </div>
-                <div class="card-top">
-                    <span class="mission-num">MISSION #02</span>
-                    <span class="caption mission-status">ON GITHUB</span>
-                </div>
-                <h3 class="card-title">Redactra</h3>
-                <p class="card-desc">Automated PII detection and document sanitization platform with malware
-                    scanning, risk scoring, and format-preserving redaction. Built for privacy-first data handling.
+                <p class="hero-desc" id="hero-desc">
+                    Crafting immersive digital experiences at the intersection of technology and creativity.
                 </p>
-                <div class="card-tech-stack">
-                    <span class="tech-sticker">Python</span>
-                    <span class="tech-sticker">AI/ML</span>
-                    <span class="tech-sticker">Security</span>
-                </div>
-                <div class="card-actions">
-                    <a href="https://github.com/vaibhav01-coder/redactra-pii-sanitization-platform" target="_blank"
-                        rel="noopener noreferrer" class="btn-comic btn-comic-alt">
-                        GITHUB
-                    </a>
-                </div>
-            </article>
 
-            <!-- Project 3: Weather App -->
-            <article class="panel project-card" data-github="https://github.com/vaibhav01-coder/Weather-App"
-                data-tech="HTML · CSS · JavaScript · API">
-                <div class="card-burst" aria-hidden="true">
-                    <svg viewBox="0 0 120 120">
-                        <polygon fill="var(--highlight)" stroke="var(--ink)" stroke-width="4"
-                            points="60,4 74,34 108,20 90,50 118,68 86,78 96,110 64,90 42,116 44,82 10,84 34,58 12,30 46,38" />
-                    </svg>
-                    <span class="burst-word">ZAP!</span>
+                <div class="hero-buttons">
+                    <button class="btn-comic" id="btn-projects" type="button"
+                        onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">
+                        <span class="btn-text">VIEW MISSIONS</span>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5">
+                            <path d="M5 12h14M12 5l7 7-7 7" />
+                        </svg>
+                    </button>
+                    <button class="btn-comic btn-comic-alt" id="btn-contact" type="button"
+                        onclick="document.getElementById('contact-final').scrollIntoView({behavior:'smooth'})">
+                        <span class="btn-text">SEND A SIGNAL</span>
+                    </button>
                 </div>
-                <div class="card-top">
-                    <span class="mission-num">MISSION #03</span>
-                    <span class="caption mission-status">ON GITHUB</span>
-                </div>
-                <h3 class="card-title">Weather App</h3>
-                <p class="card-desc">A simple and clean weather application that shows real-time weather data using
-                    the OpenWeather API. Users can search for any city to get temperature, humidity, and weather
-                    conditions.</p>
-                <div class="card-tech-stack">
-                    <span class="tech-sticker">HTML</span>
-                    <span class="tech-sticker">CSS</span>
-                    <span class="tech-sticker">JavaScript</span>
-                    <span class="tech-sticker">API</span>
-                </div>
-                <div class="card-actions">
-                    <a href="https://github.com/vaibhav01-coder/Weather-App" target="_blank" rel="noopener noreferrer"
-                        class="btn-comic btn-comic-alt">
-                        GITHUB
-                    </a>
-                </div>
-            </article>
 
-        </div>
-
-        <div class="projects-cta">
-            <a href="https://github.com/vaibhav01-coder" target="_blank" rel="noopener noreferrer"
-                class="btn-comic btn-comic-alt">
-                View All on GitHub
-            </a>
-        </div>
-    </section>
-
-    <!-- ============ HACKATHONS SECTION ============ -->
-    <section id="hackathons" class="hackathons-section container">
-        <div class="section-header">
-            <p class="caption">BATTLE LOG</p>
-            <h2 class="section-title">Battles</h2>
-            <p class="section-subtitle">Where ideas collide with deadlines and real products emerge.</p>
-        </div>
-
-        <div class="hackathon-cards">
-
-            <!-- Hackathon 1: Vigil -->
-            <article class="panel hackathon-card" id="hk-1">
-                <div class="card-burst hk-burst" aria-hidden="true">
-                    <svg viewBox="0 0 120 120">
-                        <polygon fill="var(--highlight)" stroke="var(--ink)" stroke-width="4"
-                            points="60,4 74,34 108,20 90,50 118,68 86,78 96,110 64,90 42,116 44,82 10,84 34,58 12,30 46,38" />
-                    </svg>
-                    <span class="burst-word">24H</span>
-                </div>
-                <div class="hackathon-meta">
-                    <span class="mission-num">BATTLE #01</span>
-                    <span class="caption mission-status">2024</span>
-                </div>
-                <h3 class="hackathon-name">Vigil — NTFS Forensics Tool</h3>
-                <p class="hackathon-subtitle">Digital Forensics Hackathon · 2024</p>
-                <p class="hackathon-desc">
-                    Built a live tampering detection system that analyzes mismatches between NTFS $LogFile and
-                    $UsnJrnl records to catch anti-forensic activity. Developed under intense hackathon pressure
-                    and deployed on Vercel post-event.
-                </p>
-                <div class="hackathon-stats">
-                    <div class="hk-stat">
-                        <span class="hk-stat-label">Duration</span>
-                        <span class="hk-stat-value">24 Hours</span>
+                <!-- Stats Row -->
+                <div class="hero-stats" id="hero-stats">
+                    <div class="stat-item panel">
+                        <span class="stat-num" data-target="3">0</span>
+                        <span class="stat-label">Projects</span>
                     </div>
-                    <div class="hk-stat">
-                        <span class="hk-stat-label">Domain</span>
-                        <span class="hk-stat-value">Cybersecurity</span>
+                    <div class="stat-item panel">
+                        <span class="stat-num" data-target="2">0</span>
+                        <span class="stat-label">Years Coding</span>
                     </div>
-                    <div class="hk-stat">
-                        <span class="hk-stat-label">Outcome</span>
-                        <span class="hk-stat-value">Live Demo 🚀</span>
-                    </div>
-                </div>
-                <div class="hackathon-tech">
-                    <span class="tech-sticker">Python</span>
-                    <span class="tech-sticker">NTFS Analysis</span>
-                    <span class="tech-sticker">Digital Forensics</span>
-                    <span class="tech-sticker">Vercel</span>
-                </div>
-            </article>
-
-            <!-- Hackathon 2: Redactra -->
-            <article class="panel hackathon-card" id="hk-2">
-                <div class="card-burst hk-burst" aria-hidden="true">
-                    <svg viewBox="0 0 120 120">
-                        <polygon fill="var(--highlight)" stroke="var(--ink)" stroke-width="4"
-                            points="60,4 74,34 108,20 90,50 118,68 86,78 96,110 64,90 42,116 44,82 10,84 34,58 12,30 46,38" />
-                    </svg>
-                    <span class="burst-word">24H</span>
-                </div>
-                <div class="hackathon-meta">
-                    <span class="mission-num">BATTLE #02</span>
-                    <span class="caption mission-status">2024</span>
-                </div>
-                <h3 class="hackathon-name">Redactra — PII Sanitization Platform</h3>
-                <p class="hackathon-subtitle">Privacy &amp; Security Hackathon · 2024</p>
-                <p class="hackathon-desc">
-                    Engineered an automated PII detection and document sanitization platform with malware
-                    scanning, risk scoring, and format-preserving redaction — all built from scratch in a
-                    single hackathon sprint focused on privacy-first data handling.
-                </p>
-                <div class="hackathon-stats">
-                    <div class="hk-stat">
-                        <span class="hk-stat-label">Duration</span>
-                        <span class="hk-stat-value">24 Hours</span>
-                    </div>
-                    <div class="hk-stat">
-                        <span class="hk-stat-label">Domain</span>
-                        <span class="hk-stat-value">Privacy / AI</span>
-                    </div>
-                    <div class="hk-stat">
-                        <span class="hk-stat-label">Outcome</span>
-                        <span class="hk-stat-value">In Progress 🔨</span>
-                    </div>
-                </div>
-                <div class="hackathon-tech">
-                    <span class="tech-sticker">Python</span>
-                    <span class="tech-sticker">AI/ML</span>
-                    <span class="tech-sticker">Security</span>
-                    <span class="tech-sticker">Document Processing</span>
-                </div>
-            </article>
-
-        </div>
-    </section>
-
-    <!-- ============ SKILLS SECTION ============ -->
-    <section id="skills" class="skills-section container">
-        <div class="section-header">
-            <p class="caption">POWER LEVELS</p>
-            <h2 class="section-title">Powers</h2>
-            <p class="section-subtitle">Technologies I work with, constantly expanding the stack.</p>
-        </div>
-
-        <div class="skills-groups" id="skills-badges">
-            <div class="skill-group">
-                <h3 class="caption skill-group-title">Core Powers</h3>
-                <div class="skill-group-rail">
-                    <div class="skill-hang" style="--thread-len: 28px;">
-                        <div class="skill-badge">
-                            <span class="skill-icon">🐍</span>
-                            <span class="skill-name">Python</span>
-                        </div>
-                    </div>
-                    <div class="skill-hang" style="--thread-len: 44px;">
-                        <div class="skill-badge">
-                            <span class="skill-icon">⚡</span>
-                            <span class="skill-name">JavaScript</span>
-                        </div>
+                    <div class="stat-item panel">
+                        <span class="stat-num" data-target="6">0</span>
+                        <span class="stat-label">Technologies</span>
                     </div>
                 </div>
             </div>
 
-            <div class="skill-group">
-                <h3 class="caption skill-group-title">Web Powers</h3>
-                <div class="skill-group-rail">
-                    <div class="skill-hang" style="--thread-len: 34px;">
-                        <div class="skill-badge">
-                            <span class="skill-icon">🌐</span>
-                            <span class="skill-name">HTML</span>
-                        </div>
-                    </div>
-                    <div class="skill-hang" style="--thread-len: 24px;">
-                        <div class="skill-badge">
-                            <span class="skill-icon">🎨</span>
-                            <span class="skill-name">CSS</span>
-                        </div>
-                    </div>
+            <!-- Scroll Indicator -->
+            <div class="scroll-indicator" id="scroll-indicator">
+                <div class="scroll-mouse">
+                    <div class="scroll-wheel"></div>
                 </div>
+                <span>Scroll to explore</span>
+            </div>
+        </section>
+
+        <!-- ============ STORYTELLING SECTIONS ============ -->
+        <section id="story" class="story-section container">
+            <div class="section-header">
+                <p class="caption">ISSUE #1 - ORIGIN</p>
+                <h2 class="section-title">Origin Story</h2>
             </div>
 
-            <div class="skill-group">
-                <h3 class="caption skill-group-title">Gadgets</h3>
-                <div class="skill-group-rail">
-                    <div class="skill-hang" style="--thread-len: 40px;">
-                        <div class="skill-badge">
-                            <span class="skill-icon">🔀</span>
-                            <span class="skill-name">Git</span>
+            <div class="story-comic-grid">
+                <svg class="story-burst" viewBox="0 0 200 200" aria-hidden="true">
+                    <polygon fill="currentColor"
+                        points="100,4 121,62 182,36 146,88 196,118 136,128 158,186 104,148 64,194 72,134 12,140 56,96 14,52 74,66" />
+                </svg>
+
+                <article class="panel story-panel story-panel-wide" id="story-1">
+                    <span class="caption panel-label">PANEL 1</span>
+                    <h3 class="story-heading">My journey started with <span class="story-highlight">curiosity</span>
+                        about
+                        technology.</h3>
+                    <p class="story-body">The first time I touched a computer, I was mesmerized. That curiosity grew
+                        into a
+                        passion — an unstoppable drive to understand how things work and to build something of my own.
+                    </p>
+                </article>
+
+                <article class="panel story-panel story-panel-tall" id="story-2">
+                    <span class="caption panel-label">PANEL 2</span>
+                    <h3 class="story-heading">I began <span class="story-highlight">learning programming</span> and
+                        experimenting with building projects.</h3>
+                    <p class="story-body">Line by line, project by project — I learned to transform abstract ideas into
+                        real, working software. Every bug fixed was a lesson, every project completed a milestone.</p>
+                </article>
+
+                <article class="panel story-panel story-panel-small" id="story-3">
+                    <span class="caption panel-label">PANEL 3</span>
+                    <h3 class="story-heading">I enjoy <span class="story-highlight">building software</span> and
+                        exploring
+                        hackathons.</h3>
+                    <p class="story-body">Hackathons are where I thrive — 24-hour sprints of innovation, collaboration,
+                        and
+                        relentless building. It's where ideas become prototypes and developers become problem-solvers.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <!-- ============ TIMELINE SECTION ============ -->
+        <section id="timeline" class="timeline-section container">
+            <div class="section-header">
+                <p class="caption">THE STORY SO FAR</p>
+                <h2 class="section-title">Chapters</h2>
+                <p class="section-subtitle">A timeline of growth, learning, and building.</p>
+            </div>
+
+            <div class="timeline-container">
+                <div class="timeline-thread" aria-hidden="true">
+                    <div class="timeline-thread-fill" id="timeline-line-fill"></div>
+                </div>
+
+                <div class="timeline-strip">
+                    <article class="panel timeline-card" id="tl-1">
+                        <div class="chapter-top">
+                            <span class="chapter-label">CHAPTER 01</span>
                         </div>
-                    </div>
-                    <div class="skill-hang" style="--thread-len: 26px;">
-                        <div class="skill-badge">
-                            <span class="skill-icon">🐙</span>
-                            <span class="skill-name">GitHub</span>
+                        <div class="chapter-meta">
+                            <span class="node-year">2022</span>
+                            <span class="tl-card-tag">Beginning</span>
                         </div>
-                    </div>
+                        <h3 class="tl-card-title">Started Learning Programming</h3>
+                        <p class="tl-card-desc">Discovered the world of code and took my first steps into programming.
+                            Started with fundamentals, building a strong base.</p>
+                    </article>
+
+                    <article class="panel timeline-card" id="tl-2">
+                        <div class="chapter-top">
+                            <span class="chapter-label">CHAPTER 02</span>
+                        </div>
+                        <div class="chapter-meta">
+                            <span class="node-year">2023</span>
+                            <span class="tl-card-tag">Building</span>
+                        </div>
+                        <h3 class="tl-card-title">Built My First Projects</h3>
+                        <p class="tl-card-desc">Transformed knowledge into reality. Built real applications — from
+                            weather
+                            apps to utility tools that solve actual problems.</p>
+                    </article>
+
+                    <article class="panel timeline-card chapter-active" id="tl-3">
+                        <div class="chapter-top">
+                            <span class="chapter-label">CHAPTER 03</span>
+                            <span class="caption chapter-now">NOW</span>
+                        </div>
+                        <div class="chapter-meta">
+                            <span class="node-year">2024</span>
+                            <span class="tl-card-tag">Exploring</span>
+                        </div>
+                        <h3 class="tl-card-title">Exploring Development &amp; Hackathons</h3>
+                        <p class="tl-card-desc">Dove deep into software development, computer engineering, and the
+                            exciting
+                            world of hackathons. Built Vigil and Redactra.</p>
+                    </article>
+
+                    <article class="panel timeline-card card-future" id="tl-4">
+                        <div class="chapter-top">
+                            <span class="chapter-label">CHAPTER 04</span>
+                        </div>
+                        <div class="chapter-meta">
+                            <span class="node-year">Future</span>
+                            <span class="tl-card-tag">Upcoming</span>
+                        </div>
+                        <h3 class="tl-card-title">Building Innovative Technology Solutions</h3>
+                        <p class="tl-card-desc">The journey continues. Building technology that matters, contributing to
+                            open source, and creating solutions that impact lives.</p>
+                    </article>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- ============ SOCIAL / CONNECT SECTION ============ -->
-    <section id="social" class="social-section container">
-        <svg class="social-web-overlay" id="social-web-svg" aria-hidden="true">
-            <line id="social-web-line" x1="0" y1="0" x2="0" y2="0" />
-        </svg>
+        <!-- ============ PROJECTS SECTION ============ -->
+        <section id="projects" class="projects-section container">
+            <div class="section-header">
+                <p class="caption">CHOOSE YOUR MISSION</p>
+                <h2 class="section-title">Missions</h2>
+                <p class="section-subtitle">Each project is a story of a problem solved, a challenge overcome.</p>
+            </div>
 
-        <div class="section-header">
-            <p class="caption">CALL FOR BACKUP</p>
-            <h2 class="section-title">Allies</h2>
-        </div>
+            <div class="projects-grid" id="projects-grid">
 
-        <div class="social-cards">
-            <!-- LinkedIn -->
-            <a href="https://www.linkedin.com/in/vaibhavchavda01/" target="_blank" rel="noopener noreferrer"
-                class="panel social-card" id="sc-linkedin">
-                <div class="social-card-icon">
-                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                        <path
-                            d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-                    </svg>
-                </div>
-                <div class="social-card-info">
-                    <h3 class="social-name">LinkedIn</h3>
-                    <p class="social-handle">@vaibhavchavda01</p>
-                </div>
-                <span class="social-arrow" aria-hidden="true">→</span>
-            </a>
+                <!-- Project 1: Vigil -->
+                <article class="panel project-card" data-github="https://github.com/vaibhav01-coder/Vigil"
+                    data-live="https://vigil-sooty-nine.vercel.app" data-tech="Python · Digital Forensics · NTFS">
+                    <div class="card-burst" aria-hidden="true">
+                        <svg viewBox="0 0 120 120">
+                            <polygon fill="var(--highlight)" stroke="var(--ink)" stroke-width="4"
+                                points="60,4 74,34 108,20 90,50 118,68 86,78 96,110 64,90 42,116 44,82 10,84 34,58 12,30 46,38" />
+                        </svg>
+                        <span class="burst-word">POW!</span>
+                    </div>
+                    <div class="card-top">
+                        <span class="mission-num">MISSION #01</span>
+                        <span class="caption mission-status">LIVE</span>
+                    </div>
+                    <h3 class="card-title">Vigil</h3>
+                    <p class="card-desc">Live Tampering Detection via NTFS Journal Inconsistency. A digital forensics
+                        tool that detects anti-forensic activity by analyzing mismatches between NTFS $LogFile and
+                        $UsnJrnl records.</p>
+                    <div class="card-tech-stack">
+                        <span class="tech-sticker">Python</span>
+                        <span class="tech-sticker">Forensics</span>
+                        <span class="tech-sticker">NTFS</span>
+                    </div>
+                    <div class="card-actions">
+                        <a href="https://vigil-sooty-nine.vercel.app" target="_blank" rel="noopener noreferrer"
+                            class="btn-comic">
+                            LIVE
+                        </a>
+                        <a href="https://github.com/vaibhav01-coder/Vigil" target="_blank" rel="noopener noreferrer"
+                            class="btn-comic btn-comic-alt">
+                            GITHUB
+                        </a>
+                    </div>
+                </article>
 
-            <!-- GitHub -->
-            <a href="https://github.com/vaibhav01-coder" target="_blank" rel="noopener noreferrer"
-                class="panel social-card" id="sc-github">
-                <div class="social-card-icon">
-                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                        <path
-                            d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
-                    </svg>
-                </div>
-                <div class="social-card-info">
-                    <h3 class="social-name">GitHub</h3>
-                    <p class="social-handle">@vaibhav01-coder</p>
-                </div>
-                <span class="social-arrow" aria-hidden="true">→</span>
-            </a>
+                <!-- Project 2: Redactra -->
+                <article class="panel project-card"
+                    data-github="https://github.com/vaibhav01-coder/redactra-pii-sanitization-platform"
+                    data-tech="Python · AI · Security">
+                    <div class="card-burst" aria-hidden="true">
+                        <svg viewBox="0 0 120 120">
+                            <polygon fill="var(--highlight)" stroke="var(--ink)" stroke-width="4"
+                                points="60,4 74,34 108,20 90,50 118,68 86,78 96,110 64,90 42,116 44,82 10,84 34,58 12,30 46,38" />
+                        </svg>
+                        <span class="burst-word">BAM!</span>
+                    </div>
+                    <div class="card-top">
+                        <span class="mission-num">MISSION #02</span>
+                        <span class="caption mission-status">ON GITHUB</span>
+                    </div>
+                    <h3 class="card-title">Redactra</h3>
+                    <p class="card-desc">Automated PII detection and document sanitization platform with malware
+                        scanning, risk scoring, and format-preserving redaction. Built for privacy-first data handling.
+                    </p>
+                    <div class="card-tech-stack">
+                        <span class="tech-sticker">Python</span>
+                        <span class="tech-sticker">AI/ML</span>
+                        <span class="tech-sticker">Security</span>
+                    </div>
+                    <div class="card-actions">
+                        <a href="https://github.com/vaibhav01-coder/redactra-pii-sanitization-platform" target="_blank"
+                            rel="noopener noreferrer" class="btn-comic btn-comic-alt">
+                            GITHUB
+                        </a>
+                    </div>
+                </article>
 
-            <!-- X / Twitter -->
-            <a href="https://x.com/MR_VAIBHAVVV_01" target="_blank" rel="noopener noreferrer"
-                class="panel social-card" id="sc-twitter">
-                <div class="social-card-icon">
-                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                        <path
-                            d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-                    </svg>
-                </div>
-                <div class="social-card-info">
-                    <h3 class="social-name">X (Twitter)</h3>
-                    <p class="social-handle">@MR_VAIBHAVVV_01</p>
-                </div>
-                <span class="social-arrow" aria-hidden="true">→</span>
-            </a>
-        </div>
-    </section>
+                <!-- Project 3: Weather App -->
+                <article class="panel project-card" data-github="https://github.com/vaibhav01-coder/Weather-App"
+                    data-tech="HTML · CSS · JavaScript · API">
+                    <div class="card-burst" aria-hidden="true">
+                        <svg viewBox="0 0 120 120">
+                            <polygon fill="var(--highlight)" stroke="var(--ink)" stroke-width="4"
+                                points="60,4 74,34 108,20 90,50 118,68 86,78 96,110 64,90 42,116 44,82 10,84 34,58 12,30 46,38" />
+                        </svg>
+                        <span class="burst-word">ZAP!</span>
+                    </div>
+                    <div class="card-top">
+                        <span class="mission-num">MISSION #03</span>
+                        <span class="caption mission-status">ON GITHUB</span>
+                    </div>
+                    <h3 class="card-title">Weather App</h3>
+                    <p class="card-desc">A simple and clean weather application that shows real-time weather data using
+                        the OpenWeather API. Users can search for any city to get temperature, humidity, and weather
+                        conditions.</p>
+                    <div class="card-tech-stack">
+                        <span class="tech-sticker">HTML</span>
+                        <span class="tech-sticker">CSS</span>
+                        <span class="tech-sticker">JavaScript</span>
+                        <span class="tech-sticker">API</span>
+                    </div>
+                    <div class="card-actions">
+                        <a href="https://github.com/vaibhav01-coder/Weather-App" target="_blank"
+                            rel="noopener noreferrer" class="btn-comic btn-comic-alt">
+                            GITHUB
+                        </a>
+                    </div>
+                </article>
 
-    <!-- ============ FINAL / CLOSING SECTION ============ -->
-    <section id="contact-final" class="final-section container">
-        <div class="thwip-overlay" id="thwip-overlay" aria-hidden="true">
-            <div class="thwip-flash" id="thwip-flash"></div>
-            <span class="thwip-word" id="thwip-word">THWIP!</span>
-        </div>
+            </div>
 
-        <div class="final-content">
-            <p class="caption" id="final-caption">INCOMING TRANSMISSION</p>
-            <p class="final-eyebrow" id="final-eyebrow">— Thank You for Scrolling —</p>
-            <h2 class="section-title final-headline" id="final-headline">This is just the beginning.</h2>
-            <p class="final-sub" id="final-sub">Let's build something amazing together.</p>
-
-            <!-- Contact Info Pills -->
-            <div class="contact-info-row" id="contact-info-row">
-                <a href="mailto:mr.chavada.vaibhav@gmail.com" class="contact-item">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                        aria-hidden="true">
-                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-                        <polyline points="22,6 12,13 2,6" />
-                    </svg>
-                    mr.chavada.vaibhav@gmail.com
+            <div class="projects-cta">
+                <a href="https://github.com/vaibhav01-coder" target="_blank" rel="noopener noreferrer"
+                    class="btn-comic btn-comic-alt">
+                    View All on GitHub
                 </a>
             </div>
+        </section>
 
-            <!-- Comic Signal Form -->
-            <form class="panel signal-form" id="signal-form" novalidate>
-                <input type="text" name="_gotcha" class="sr-only-honeypot" aria-hidden="true" tabindex="-1"
-                    autocomplete="off" />
+        <!-- ============ HACKATHONS SECTION ============ -->
+        <section id="hackathons" class="hackathons-section container">
+            <div class="section-header">
+                <p class="caption">BATTLE LOG</p>
+                <h2 class="section-title">Battles</h2>
+                <p class="section-subtitle">Where ideas collide with deadlines and real products emerge.</p>
+            </div>
 
-                <div class="form-row">
-                    <div class="form-field">
-                        <label for="signal-name">Name</label>
-                        <input id="signal-name" name="name" type="text" required autocomplete="name" />
+            <div class="hackathon-cards">
+
+                <!-- Hackathon 1: Vigil -->
+                <article class="panel hackathon-card" id="hk-1">
+                    <div class="card-burst hk-burst" aria-hidden="true">
+                        <svg viewBox="0 0 120 120">
+                            <polygon fill="var(--highlight)" stroke="var(--ink)" stroke-width="4"
+                                points="60,4 74,34 108,20 90,50 118,68 86,78 96,110 64,90 42,116 44,82 10,84 34,58 12,30 46,38" />
+                        </svg>
+                        <span class="burst-word">24H</span>
                     </div>
-                    <div class="form-field">
-                        <label for="signal-email">Email</label>
-                        <input id="signal-email" name="email" type="email" required autocomplete="email" />
+                    <div class="hackathon-meta">
+                        <span class="mission-num">BATTLE #01</span>
+                        <span class="caption mission-status">2024</span>
+                    </div>
+                    <h3 class="hackathon-name">Vigil — NTFS Forensics Tool</h3>
+                    <p class="hackathon-subtitle">Digital Forensics Hackathon · 2024</p>
+                    <p class="hackathon-desc">
+                        Built a live tampering detection system that analyzes mismatches between NTFS $LogFile and
+                        $UsnJrnl records to catch anti-forensic activity. Developed under intense hackathon pressure
+                        and deployed on Vercel post-event.
+                    </p>
+                    <div class="hackathon-stats">
+                        <div class="hk-stat">
+                            <span class="hk-stat-label">Duration</span>
+                            <span class="hk-stat-value">24 Hours</span>
+                        </div>
+                        <div class="hk-stat">
+                            <span class="hk-stat-label">Domain</span>
+                            <span class="hk-stat-value">Cybersecurity</span>
+                        </div>
+                        <div class="hk-stat">
+                            <span class="hk-stat-label">Outcome</span>
+                            <span class="hk-stat-value">Live Demo 🚀</span>
+                        </div>
+                    </div>
+                    <div class="hackathon-tech">
+                        <span class="tech-sticker">Python</span>
+                        <span class="tech-sticker">NTFS Analysis</span>
+                        <span class="tech-sticker">Digital Forensics</span>
+                        <span class="tech-sticker">Vercel</span>
+                    </div>
+                </article>
+
+                <!-- Hackathon 2: Redactra -->
+                <article class="panel hackathon-card" id="hk-2">
+                    <div class="card-burst hk-burst" aria-hidden="true">
+                        <svg viewBox="0 0 120 120">
+                            <polygon fill="var(--highlight)" stroke="var(--ink)" stroke-width="4"
+                                points="60,4 74,34 108,20 90,50 118,68 86,78 96,110 64,90 42,116 44,82 10,84 34,58 12,30 46,38" />
+                        </svg>
+                        <span class="burst-word">24H</span>
+                    </div>
+                    <div class="hackathon-meta">
+                        <span class="mission-num">BATTLE #02</span>
+                        <span class="caption mission-status">2024</span>
+                    </div>
+                    <h3 class="hackathon-name">Redactra — PII Sanitization Platform</h3>
+                    <p class="hackathon-subtitle">Privacy &amp; Security Hackathon · 2024</p>
+                    <p class="hackathon-desc">
+                        Engineered an automated PII detection and document sanitization platform with malware
+                        scanning, risk scoring, and format-preserving redaction — all built from scratch in a
+                        single hackathon sprint focused on privacy-first data handling.
+                    </p>
+                    <div class="hackathon-stats">
+                        <div class="hk-stat">
+                            <span class="hk-stat-label">Duration</span>
+                            <span class="hk-stat-value">24 Hours</span>
+                        </div>
+                        <div class="hk-stat">
+                            <span class="hk-stat-label">Domain</span>
+                            <span class="hk-stat-value">Privacy / AI</span>
+                        </div>
+                        <div class="hk-stat">
+                            <span class="hk-stat-label">Outcome</span>
+                            <span class="hk-stat-value">In Progress 🔨</span>
+                        </div>
+                    </div>
+                    <div class="hackathon-tech">
+                        <span class="tech-sticker">Python</span>
+                        <span class="tech-sticker">AI/ML</span>
+                        <span class="tech-sticker">Security</span>
+                        <span class="tech-sticker">Document Processing</span>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- ============ SKILLS SECTION ============ -->
+        <section id="skills" class="skills-section container">
+            <div class="section-header">
+                <p class="caption">POWER LEVELS</p>
+                <h2 class="section-title">Powers</h2>
+                <p class="section-subtitle">Technologies I work with, constantly expanding the stack.</p>
+            </div>
+
+            <div class="skills-groups" id="skills-badges">
+                <div class="skill-group">
+                    <h3 class="caption skill-group-title">Core Powers</h3>
+                    <div class="skill-group-rail">
+                        <div class="skill-hang" style="--thread-len: 28px;">
+                            <div class="skill-badge">
+                                <span class="skill-icon">🐍</span>
+                                <span class="skill-name">Python</span>
+                            </div>
+                        </div>
+                        <div class="skill-hang" style="--thread-len: 44px;">
+                            <div class="skill-badge">
+                                <span class="skill-icon">⚡</span>
+                                <span class="skill-name">JavaScript</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
-                <div class="form-field">
-                    <label for="signal-message">Message</label>
-                    <textarea id="signal-message" name="message" rows="4" maxlength="1000" required></textarea>
+                <div class="skill-group">
+                    <h3 class="caption skill-group-title">Web Powers</h3>
+                    <div class="skill-group-rail">
+                        <div class="skill-hang" style="--thread-len: 34px;">
+                            <div class="skill-badge">
+                                <span class="skill-icon">🌐</span>
+                                <span class="skill-name">HTML</span>
+                            </div>
+                        </div>
+                        <div class="skill-hang" style="--thread-len: 24px;">
+                            <div class="skill-badge">
+                                <span class="skill-icon">🎨</span>
+                                <span class="skill-name">CSS</span>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
-                <p class="form-error" id="signal-error" aria-live="polite"></p>
+                <div class="skill-group">
+                    <h3 class="caption skill-group-title">Gadgets</h3>
+                    <div class="skill-group-rail">
+                        <div class="skill-hang" style="--thread-len: 40px;">
+                            <div class="skill-badge">
+                                <span class="skill-icon">🔀</span>
+                                <span class="skill-name">Git</span>
+                            </div>
+                        </div>
+                        <div class="skill-hang" style="--thread-len: 26px;">
+                            <div class="skill-badge">
+                                <span class="skill-icon">🐙</span>
+                                <span class="skill-name">GitHub</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-                <div class="form-actions">
-                    <button type="submit" class="btn-comic" id="signal-submit">SEND A SIGNAL</button>
-                    <a href="https://github.com/vaibhav01-coder" target="_blank" rel="noopener noreferrer"
-                        class="btn-comic btn-comic-alt">
-                        GitHub Profile
+        <!-- ============ SOCIAL / CONNECT SECTION ============ -->
+        <section id="social" class="social-section container">
+            <svg class="social-web-overlay" id="social-web-svg" aria-hidden="true">
+                <line id="social-web-line" x1="0" y1="0" x2="0" y2="0" />
+            </svg>
+
+            <div class="section-header">
+                <p class="caption">CALL FOR BACKUP</p>
+                <h2 class="section-title">Allies</h2>
+            </div>
+
+            <div class="social-cards">
+                <!-- LinkedIn -->
+                <a href="https://www.linkedin.com/in/vaibhavchavda01/" target="_blank" rel="noopener noreferrer"
+                    class="panel social-card" id="sc-linkedin">
+                    <div class="social-card-icon">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path
+                                d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                        </svg>
+                    </div>
+                    <div class="social-card-info">
+                        <h3 class="social-name">LinkedIn</h3>
+                        <p class="social-handle">@vaibhavchavda01</p>
+                    </div>
+                    <span class="social-arrow" aria-hidden="true">→</span>
+                </a>
+
+                <!-- GitHub -->
+                <a href="https://github.com/vaibhav01-coder" target="_blank" rel="noopener noreferrer"
+                    class="panel social-card" id="sc-github">
+                    <div class="social-card-icon">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path
+                                d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+                        </svg>
+                    </div>
+                    <div class="social-card-info">
+                        <h3 class="social-name">GitHub</h3>
+                        <p class="social-handle">@vaibhav01-coder</p>
+                    </div>
+                    <span class="social-arrow" aria-hidden="true">→</span>
+                </a>
+
+                <!-- X / Twitter -->
+                <a href="https://x.com/MR_VAIBHAVVV_01" target="_blank" rel="noopener noreferrer"
+                    class="panel social-card" id="sc-twitter">
+                    <div class="social-card-icon">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path
+                                d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                        </svg>
+                    </div>
+                    <div class="social-card-info">
+                        <h3 class="social-name">X (Twitter)</h3>
+                        <p class="social-handle">@MR_VAIBHAVVV_01</p>
+                    </div>
+                    <span class="social-arrow" aria-hidden="true">→</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- ============ FINAL / CLOSING SECTION ============ -->
+        <section id="contact-final" class="final-section container">
+            <div class="thwip-overlay" id="thwip-overlay" aria-hidden="true">
+                <div class="thwip-flash" id="thwip-flash"></div>
+                <span class="thwip-word" id="thwip-word">THWIP!</span>
+            </div>
+
+            <div class="final-content">
+                <p class="caption" id="final-caption">INCOMING TRANSMISSION</p>
+                <p class="final-eyebrow" id="final-eyebrow">— Thank You for Scrolling —</p>
+                <h2 class="section-title final-headline" id="final-headline">This is just the beginning.</h2>
+                <p class="final-sub" id="final-sub">Let's build something amazing together.</p>
+
+                <!-- Contact Info Pills -->
+                <div class="contact-info-row" id="contact-info-row">
+                    <a href="mailto:mr.chavada.vaibhav@gmail.com" class="contact-item">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" aria-hidden="true">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                            <polyline points="22,6 12,13 2,6" />
+                        </svg>
+                        mr.chavada.vaibhav@gmail.com
                     </a>
                 </div>
 
-                <p class="caption form-status" id="signal-status" role="status" aria-live="polite" hidden></p>
-            </form>
-        </div>
+                <!-- Comic Signal Form -->
+                <form class="panel signal-form" id="signal-form" novalidate>
+                    <input type="text" name="_gotcha" class="sr-only-honeypot" aria-hidden="true" tabindex="-1"
+                        autocomplete="off" />
 
-        <div class="final-footer">
-            <p>&copy; 2025 Vaibhav Chavda &middot; Crafted with <span class="heart" aria-hidden="true">♥</span> and lots
-                of ☕</p>
-            <p class="footer-disclaimer">Fan-inspired design. Not affiliated with Marvel.</p>
-        </div>
-    </section>
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label for="signal-name">Name</label>
+                            <input id="signal-name" name="name" type="text" required autocomplete="name" />
+                        </div>
+                        <div class="form-field">
+                            <label for="signal-email">Email</label>
+                            <input id="signal-email" name="email" type="email" required autocomplete="email" />
+                        </div>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="signal-message">Message</label>
+                        <textarea id="signal-message" name="message" rows="4" maxlength="1000" required></textarea>
+                    </div>
+
+                    <p class="form-error" id="signal-error" aria-live="polite"></p>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-comic" id="signal-submit">SEND A SIGNAL</button>
+                        <a href="https://github.com/vaibhav01-coder" target="_blank" rel="noopener noreferrer"
+                            class="btn-comic btn-comic-alt">
+                            GitHub Profile
+                        </a>
+                    </div>
+
+                    <p class="caption form-status" id="signal-status" role="status" aria-live="polite" hidden></p>
+                </form>
+            </div>
+
+            <div class="final-footer">
+                <p>&copy; 2025 Vaibhav Chavda &middot; Crafted with <span class="heart" aria-hidden="true">♥</span> and
+                    lots
+                    of ☕</p>
+                <p class="footer-disclaimer">Fan-inspired design. Not affiliated with Marvel.</p>
+            </div>
+        </section>
     </main>
 
 </body>
